@@ -38,7 +38,7 @@ function coach(key,stations,canopy=false){
 }
 function carShadow(p,a){
  const {group}=a
- const g=group(p,0,.016,0)
+ const g=group(p,0,.029,0)
  // Fade a low contact shadow out past the tyres, without an image dependency.
  const pos=[],indices=[],rgba=[]
  for(const [r,alpha] of [[.01,.758],[.62,.688],[.851,.51],[1.14,0]]){
@@ -55,13 +55,15 @@ function carShadow(p,a){
  geo.setAttribute('color',new T.Float32BufferAttribute(rgba,4))
  geo.setIndex(indices);geo.computeVertexNormals()
  const mat=new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true,transparent:true,depthWrite:false})
- const shade=new T.Mesh(geo,mat);shade.renderOrder=-1;g.add(shade)
+ const shade=new T.Mesh(geo,mat);shade.name='Contact shadow';shade.renderOrder=-1;g.add(shade)
 }
 export function vehicles(g,a){
  const {shape,group,slab:S,rod:R,loop}=a
  function car(x,z,dir,tone,variant,scale=1,y=-.129){
   const p=group(g,x,y,z,dir)
   p.scale.setScalar(scale)
+  p.name='Traffic / '+variant
+  p.userData.traffic={sign:dir===0?1:-1,variant}
   const close=scale>.82,van=variant==='van',estate=variant==='estate',cab=variant==='taxi'
   const belt=van?.993:estate?.929:.87,top=van?1.826:estate?1.548:1.416
   const rear=van?-1.979:estate?-1.91:-1.576
@@ -100,8 +102,9 @@ export function vehicles(g,a){
    S(p,-.075,.34,.901*s,2.193,.024,.026,silver,chrome)
    const finish=(van||estate)?iron:0x4a5051
    for(const wx of [-1.357,1.347]){
-    const w=group(p,wx,.343,.843*s)
-    R(w,[0,0,.026*s],[0,0,.062*s],.388,0x202025,0,close?26:12)
+    const hub=group(p,wx,.343,.843*s)
+    R(hub,[0,0,.026*s],[0,0,.062*s],.34,0x202025,0,close?26:12)
+    const w=group(hub);w.userData.rotor=true;w.name='Wheel'
     R(w,[0,0,-.107*s],[0,0,.115*s],.332,tire,0,close?32:14)
     R(w,[0,0,.115*s],[0,0,.132*s],.226,0x4e5055,0,close?24:12)
     loop(w,0,0,.14*s,.222,.021,silver,chrome,close?26:12)
@@ -114,7 +117,7 @@ export function vehicles(g,a){
     if(close){
      for(let j=0;j<12;j++){
       const arc=i=>[.389*Math.cos(i*Math.PI/12),.389*Math.sin(i*Math.PI/12),s*.049]
-      R(w,arc(j),arc(j+1),.022,finish,0,5)
+      R(hub,arc(j),arc(j+1),.022,finish,0,5)
      }
     }
    }
@@ -140,7 +143,7 @@ export function vehicles(g,a){
    S(lamp,.059,-.019,.153*s,.02,.044,.079,0xffb149)
    const rearLamp=group(p,-2.09,belt-.24,.549*s,s*.379)
    S(rearLamp,0,0,0,.081,.157,.421,stop)
-   S(rearLamp,-.048,.013,0,.019,.031,.326,0xffb791)
+   S(rearLamp,-.048,.013,0,.019,.031,.326,0xffb791).userData.brake=true
    S(p,2.047,.315,s*.587,.069,.068,.2,ash)
   }
   S(p,-2.135,.519,0,.041,.213,.81,0x3b4141)

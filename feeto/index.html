@@ -72,7 +72,7 @@
       <div id="footbar">
         <button id="explore" aria-label="다음 장면으로 스크롤"><i></i><span>SCROLL TO EXPLORE</span></button>
         <div class="positions"><span id="step">01</span><nav id="markers" aria-label="장면 바로가기"></nav><span>08</span></div>
-        <button id="wide" aria-label="현재 장면에서 전체 투어 열기" data-tour="0"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
+        <button type="button" class="street-toggle" hidden data-street-motion="walk" aria-label="거리 움직임 일시 정지"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button><button id="wide" aria-label="현재 장면에서 전체 투어 열기" data-tour="0"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
       </div>
     </div>
   </section>
@@ -129,9 +129,9 @@
           <button class="btn outline" data-tour="0"><svg class="icon"><use href="#cube"/></svg>3D 매장 투어</button>
         </div>
       </div>
-      <button class="picture shop-image" data-photo="entrance" aria-label="양말상회와 도봉 거리 모형 4장 크게 보기">
+      <button class="picture shop-image" data-photo="entrance" aria-label="양말상회와 도봉 거리 3D 장면 크게 보기">
         <img src="./assets/entrance.webp" alt="도봉2동 희망플랫폼 2층의 양말 그림이 있는 창과 양말상회 간판을 재현한 3D 외관" width="1920" height="1200" loading="lazy">
-        <span>양말상회와 도봉 거리 둘러보기 <svg class="icon"><use href="#plus"/></svg></span>
+        <span>도봉 거리 3D로 둘러보기 <svg class="icon"><use href="#plus"/></svg></span>
       </button>
     </div>
   </section>
@@ -148,8 +148,8 @@
   <div id="product-body"></div>
 </dialog>
 <dialog id="photo" aria-labelledby="picture-title">
-  <img alt=""><div class="dialog-head"><h3 id="picture-title" aria-live="polite"></h3>
-  <div id="street-views" hidden><button type="button" id="view-prev" aria-label="이전 거리 장면">‹</button><span id="view-index"></span><button type="button" id="view-next" aria-label="다음 거리 장면">›</button></div><button class="x" data-close aria-label="이미지 닫기"></button></div>
+  <div id="live-window"><img alt=""></div><div class="dialog-head"><h3 id="picture-title" aria-live="polite"></h3>
+  <div id="street-views" hidden><button type="button" class="street-toggle" hidden data-street-motion="view" aria-label="거리 움직임 일시 정지"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button><button type="button" id="view-prev" aria-label="이전 거리 장면">‹</button><span id="view-index"></span><button type="button" id="view-next" aria-label="다음 거리 장면">›</button></div><button class="x" data-close aria-label="이미지 닫기"></button></div>
 </dialog>
 <dialog class="info" id="makers" aria-labelledby="makers-title">
   <div class="dialog-head"><h3 id="makers-title">도봉의 양말 제조사들</h3><button class="x" data-close aria-label="닫기"></button></div>
@@ -182,7 +182,7 @@
 </dialog>
 <dialog id="tour" aria-labelledby="tour-title">
   <div class="tour-shell">
-    <div class="tour-top"><div><svg class="icon"><use href="#cube"/></svg><strong id="tour-title">3D 매장 투어</strong></div><button data-close class="x" aria-label="투어 닫기"></button></div>
+    <div class="tour-top"><div><svg class="icon"><use href="#cube"/></svg><strong id="tour-title">3D 매장 투어</strong></div><button type="button" class="street-toggle" hidden data-street-motion="tour" aria-label="거리 움직임 일시 정지"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button><button data-close class="x" aria-label="투어 닫기"></button></div>
     <div class="stage" id="stage">
       
       <div id="loading" role="status">매장 준비 중…</div>

@@ -1,3 +1,4 @@
+import {streetMotion,breeze} from './air.js'
 import {shadowKit} from './shadows.js'
 import {galleryKit} from './gallery.js'
 import {neighborhood,seoul} from './city.js'
@@ -208,7 +209,10 @@ town.traverse(o=>{
 
 if(bake&&bake.length!==start&&bake.length!==start+1024*1024)console.warn('Unexpected lighting mesh size',start,bake.length)
 if(gl&&bake?.length===start+1024*1024)useLightAtlas(bake.subarray(start))
+let traffic,wind
 if(gl){
+ traffic=streetMotion(gl,town,district)
+ wind=breeze(town)
  shadowKit({store,front,logo,makers,map,archive})
  const dynamic=new Set([...historyCards,...identityObjects])
  for(const room of [front,store,archive,logo,makers,district,gallery]){
@@ -216,10 +220,93 @@ if(gl){
    mergeRoom(room,doors,dynamic)
    for(const batch of runs)room.add(batch)
  }
+ traffic.restore()
 }
 const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
 
 let last=-1,previous=0,slowFrames=0,scale=1
+
+// One independent clock for both exterior views. Camera motion and ambient
+// animation share frames, so scrolling faster never speeds up traffic.
+const media=gl?matchMedia('(prefers-reduced-motion: reduce)'):null
+let preview=-1,clock=0,stamp=null,lastMove=-Infinity,frame=0,paused=!!media?.matches,contextOK=true
+const exterior=()=>preview>=0||(last>=0&&last<.48)||(last>4.75&&last<5.86)
+const buttons=gl?[...document.querySelectorAll('[data-street-motion]')]:[]
+let lastControls=''
+function controls(){
+ if(!gl)return
+ const mode=preview>=0?'view':canvas.parentElement?.id==='stage'?'tour':'walk'
+ const show=exterior()&&(mode!=='walk'||last>.156)
+ const key=mode+'/'+show+'/'+paused
+ if(lastControls===key)return
+ lastControls=key
+ for(const button of buttons){
+   button.hidden=!show||button.dataset.streetMotion!==mode
+   const text=paused?'거리 움직임 재생':'거리 움직임 일시 정지'
+   button.setAttribute('aria-label',text)
+   button.title=text
+   button.querySelector('use').setAttribute('href',paused?'#play':'#pause')
+ }
+}
+function available(){
+ if(!gl||!contextOK||document.hidden||paused||!exterior()||!canvas.isConnected)return false
+ const host=canvas.parentElement?.id
+ if(host==='live-window')return preview>=0&&document.getElementById('photo').open
+ if(host==='stage')return document.getElementById('tour').open
+ return host==='walk'&&last>.008&&!document.querySelector('dialog[open]')
+}
+function sample(now){
+ if(!available()){stamp=null;return}
+ if(stamp!==null)clock+=Math.max(0,Math.min(.085,(now-stamp)/1000))
+ stamp=now
+ traffic.update(clock)
+ wind(clock)
+}
+function schedule(){
+ controls()
+ if(!available()){
+  if(frame)cancelAnimationFrame(frame)
+  frame=0;stamp=null
+ }else if(!frame)frame=requestAnimationFrame(idle)
+}
+function idle(){
+ frame=0
+ if(!available()){stamp=null;return}
+ const now=performance.now()
+ if(now-lastMove>24){
+   sample(now)
+   draw(last,world,cam,false)
+ }
+ frame=requestAnimationFrame(idle)
+}
+function setPaused(value){
+ paused=value
+ stamp=null
+ schedule()
+}
+if(gl){
+ traffic.update(0)
+ wind(0)
+ for(const button of buttons)button.addEventListener('click',()=>setPaused(!paused))
+ media.addEventListener('change',()=>setPaused(media.matches))
+ document.addEventListener('visibilitychange',schedule)
+ canvas.addEventListener('webglcontextlost',()=>{contextOK=false;schedule()})
+ canvas.addEventListener('webglcontextrestored',()=>{contextOK=true;schedule()})
+ const dialogs=new MutationObserver(schedule)
+ for(const d of document.querySelectorAll('dialog'))dialogs.observe(d,{attributes:true,attributeFilter:['open']})
+}
+const viewpoints=[
+ [[10.2,6.804,25.64],[.25,4.24,5.36],41.4],
+ [[12.43,3.345,19.556],[6.61,1.014,10.982],39.55],
+ [[-11.83,4.038,21.53],[-6.125,1.26,12.816],43.49],
+ [[-21.83,18.404,32.5],[.23,5.97,-1.149],41.51]
+]
+function streetView(index){
+ preview=index
+ resize()
+ if(index>=0)move(.093)
+ else schedule()
+}
 function resize(){
  last=-1
  if(gl&&canvas.clientWidth&&canvas.clientHeight){
@@ -240,6 +327,17 @@ function move(t){
  last=t
 
  positionCamera(cam,canvas,t,doors)
+ // Make room for the traffic at the bottom of a wide tour viewport.
+ if(preview<0&&canvas.parentElement?.id==='stage'){
+  const amount=ease((cam.aspect-1.08)/.6)*Math.max(1-ease(t/.39),1-ease(Math.abs(5-t)/.255))
+  cam.rotation.x-=.067*amount
+  cam.fov+=6.3*amount
+  cam.updateProjectionMatrix()
+ }
+ if(preview>=0){
+  const [eye,aim,fov]=viewpoints[preview]
+  cam.position.set(...eye);cam.lookAt(...aim);cam.fov=fov;cam.updateProjectionMatrix()
+ }
  const q=ease((t-5.65)/.5);
  town.scale.setScalar(1-.9999*q);town.position.y=-.82*q;town.visible=q<1;
  mist.visible=false;
@@ -253,8 +351,9 @@ function move(t){
  
  for(const item of map.children)if(item.name==="Stitch shadow"){item.visible=t>6.49;item.material.opacity=.084*ease((t-6.49)/.39)}
  db.position.y=.52*ease((t-6.39)/.55);pin.visible=t>6.39;pin.position.y=db.position.y+.27;pin.scale.setScalar(ease((t-6.39)/.32));
+ if(gl){lastMove=performance.now();sample(lastMove);schedule()}
  draw(t,world,cam,false)
 }
-return {world,cam,gl,move,resize,hardware:!!gl,timeline(i){historyCards.forEach((m,k)=>m.material=mat(i===k?0xffb6c6:P.white));last=-1},identity(i){identityObjects.forEach((m,k)=>m.material=mat(i===k?0xfbc9d4:P.white));last=-1}}
+return {world,cam,gl,move,resize,streetView,hardware:!!gl,timeline(i){historyCards.forEach((m,k)=>m.material=mat(i===k?0xffb6c6:P.white));last=-1},identity(i){identityObjects.forEach((m,k)=>m.material=mat(i===k?0xfbc9d4:P.white));last=-1}}
 }
 

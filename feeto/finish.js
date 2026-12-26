@@ -61,9 +61,9 @@ surface.onBeforeCompile=s=>{
  s.fragmentShader='uniform sampler2D illumination; uniform bool hasBake; varying float faceUp; uniform sampler2D fleck;varying vec3 vWeave;varying vec3 vLocal;\n'+s.fragmentShader
    .replace('#include <color_fragment>',`#include <color_fragment>
     float kind=vWeave.z;
-    vec2 plane=vLocal.xy+vLocal.z*vec2(.687,.793);
-    float grain=texture2D(fleck,plane*1.341).r-.5;
-    float bigNoise=texture2D(fleck,plane*.058).r-.5;
+    vec2 clothPlane=vLocal.xy+vLocal.z*vec2(.687,.793);
+    float grain=texture2D(fleck,clothPlane*1.341).r-.5;
+    float bigNoise=texture2D(fleck,clothPlane*.058).r-.5;
     float knit=0.;
     // World-space light transport from the offline cosine-weighted visibility bake.
     if(hasBake && faceUp>.68){
@@ -132,7 +132,7 @@ surface.onBeforeCompile=s=>{
       knit=vis*(.152*cos(twist-.85)+.075*cos(2.*twist)+.064*cos(6.283*st.y)+.105*rib);
       diffuseColor.rgb*=.962+knit+grain*.113;
     }else if(kind<-.5&&kind> -1.5){
-      diffuseColor.rgb*=.984+grain*.314+bigNoise*.148+(texture2D(fleck,plane*.32).r-.5)*.189;
+      diffuseColor.rgb*=.984+grain*.314+bigNoise*.148+(texture2D(fleck,clothPlane*.32).r-.5)*.189;
     }else if(kind< -1.5&&kind> -2.5){
       vec2 oak=faceUp>.76?vec2(vLocal.z,vLocal.x):vec2(vLocal.x+.762*vLocal.z,vLocal.y);
       float twist=.06*sin(1.7*oak.x)+.038*sin(3.46*oak.x+oak.y*3.);
@@ -206,7 +206,9 @@ export function mergeRoom(root,doors,dynamic){
  const geo=new T.BufferGeometry()
  for(const [k,data] of [['position',pos],['normal',nor],['color',rgb],['fabric',fab]])geo.setAttribute(k,new T.BufferAttribute(data,3))
  geo.setIndex(new T.BufferAttribute(ind,1))
- root.add(new T.Mesh(geo,surface))
+ const result=new T.Mesh(geo,surface)
+ root.add(result)
+ return result
 }
 
 

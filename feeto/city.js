@@ -143,7 +143,7 @@ export function neighborhood({g,mesh,b,cyl,plate}){
     for(let dx of [-.515,.515])slab(g,side*x+dx,-.024,z+.907,.122,.289,.283,0x364b44)
    }
   }
-  for(let z of [-5,-1,3,7,11,15])tree(side*(33.78+rand()*2),z,3.02+2.3*rand())
+  for(let z of [-5,-1,3,6.5,9.62,18.99])tree(side*(33.78+rand()*2),z,3.02+2.3*rand())
  }
  for(let z of [24,34])cyl(g,0,-.07,z,1.978,.217,cream)
  for(let z of [24,34])cyl(g,0,.041,z,1.699,.103,0x70b4c6)

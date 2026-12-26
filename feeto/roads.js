@@ -5,6 +5,17 @@ export function roads(g,a){
  const {shape,group,slab:S,rod:R,loop,label}=a
  const dark=0x535960
  const patch=group(g,0,-.131,14.06)
+ // Carry the through road to the edge of the model, flush with both junctions.
+ for(const s of [-1,1]){
+  const deck=group(patch,s*35.084,.058,0)
+  S(deck,0,-.08,0,9.832,.16,6.06,dark,asphalt)
+  for(const side of [-1,1])for(const stripe of [2.694,2.823])S(deck,1.309*s,.007,side*stripe,7.178,.012,.064,yellow)
+  S(deck,1.309*s,.009,0,7.178,.012,.105,yellow)
+  const join=group(patch,29.61*s,.029,0)
+  S(join,0,-.022,0,1.168,.044,6.06,dark,asphalt).rotation.z=s*.05
+  for(const d of [-1,1])for(const stripe of [2.694,2.823])S(join,0,.009,d*stripe,1.17,.014,.064,yellow).rotation.z=s*.05
+  S(join,0,.009,0,1.17,.015,.105,yellow).rotation.z=s*.05
+ }
  const pavement=new T.PlaneGeometry(61.9,6.06,280,31)
  shape(patch,pavement,0,0,0,dark,asphalt).rotation.x=-Math.PI/2
  S(patch,0,-.082,0,61.91,.156,6.1,dark,asphalt)

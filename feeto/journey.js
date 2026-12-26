@@ -51,19 +51,19 @@ function present(settled){
 }
 function paint(now){
  raf=0
- if($('tour').open)return
+ if($('tour').open||$('live-window').contains($('world')))return
  const dest=7*clamp((scrollY-root.offsetTop)/length)
  let dt=Math.min(62,Math.max(8,now-last));last=now
  if(Math.abs(dest-t)<.00055||reduced.matches||!model?.hardware||Math.abs(dest-t)>1.12)t=dest
  else t+=(dest-t)*(1-Math.exp(-dt/68))
  present(t===dest)
- if(t>0&&model&&scrollY<=length+innerHeight)model.move(t)
+ if(model&&scrollY<=length+innerHeight)model.move(t)
  if(t!==dest)schedule()
 }
 function schedule(){if(!raf)raf=requestAnimationFrame(paint)}
 function measure(){
  length=Math.max(1,root.offsetHeight-innerHeight)
- if(!$('tour').open)model?.resize()
+ if(!$('tour').open&&!$('live-window').contains($('world')))model?.resize()
  schedule()
 }
 new ResizeObserver(measure).observe(root)

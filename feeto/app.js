@@ -107,7 +107,6 @@ function openDialog(id){
   dialog.scrollTop=0
 }
 all('[data-dialog]').forEach(b=>b.onclick=()=>openDialog(b.dataset.dialog))
-// The building viewer shares the four stills rendered from the street model.
 // Keep the product-length image independent, including when opened from the brand dialog.
 const streetViews=[
  ['entrance','희망플랫폼과 도봉구 양말상회 외관'],
@@ -117,6 +116,38 @@ const streetViews=[
 ]
 const viewer=$('photo'),photoImage=viewer.querySelector('img'),switcher=$('street-views')
 let pictureIndex=0
+
+// The same canvas can sit in the scroll story, chapter dialog or street viewer.
+// Keep the pre-rendered images as a fallback for browsers without WebGL.
+const streetHost=$('live-window')
+let streetModel
+function redrawStreet(){
+ if(streetModel&&viewer.open&&!switcher.hidden&&streetHost.contains($('world'))){
+  streetModel.streetView(pictureIndex)
+ }
+}
+async function enterStreet(){
+ try{
+  const scene=await (await import('./tour.js')).getScene()
+  if(!scene.hardware||!viewer.open||switcher.hidden||$('tour').open)return
+  streetModel=scene
+  streetHost.append($('world'))
+  redrawStreet()
+ }catch(error){
+  exitStreet()
+  console.warn('Street viewer fallback',error)
+ }
+}
+function exitStreet(){
+ if(!streetModel)return
+ $('walk').append($('world'))
+ streetModel.streetView(-1)
+ streetModel=null
+ window.dispatchEvent(new Event('tourreturn'))
+}
+new ResizeObserver(redrawStreet).observe(streetHost)
+viewer.addEventListener('close',exitStreet)
+
 function showPhoto(i){
  pictureIndex=(i+streetViews.length)%streetViews.length
  const [asset,title]=streetViews[pictureIndex]
@@ -124,6 +155,7 @@ function showPhoto(i){
  photoImage.alt=title
  $('picture-title').textContent=title
  $('view-index').textContent=(pictureIndex+1)+' / '+streetViews.length
+ redrawStreet()
 }
 $('view-prev').onclick=()=>showPhoto(pictureIndex-1)
 $('view-next').onclick=()=>showPhoto(pictureIndex+1)
@@ -149,6 +181,7 @@ all('[data-photo]').forEach(b=>b.onclick=()=>{
   $('picture-title').textContent=photoImage.alt
  }else showPhoto(0)
  openDialog('photo')
+ if(!store)enterStreet()
 })
 $('regional').innerHTML=manufacturers.map(n=>'<li>'+n+'</li>').join('')
 $('source-list').innerHTML=sources.map(([title,url])=>'<li><a href="'+url+'" target="_blank" rel="noopener">'+title+'</a></li>').join('')

@@ -279,3 +279,19 @@ h3{font-size:1.58rem;letter-spacing:-.045em;font-weight:760}
  #street-views:not([hidden]){order:3;justify-content:center;margin:3px auto 1px;flex-basis:100%}
  #photo img{max-height:calc(84dvh - 136px)}
 }
+
+/* The image reserves the viewport and remains available without WebGL. */
+#live-window{position:relative;overflow:hidden}
+#live-window:has(canvas){aspect-ratio:1.6;width:100%;max-height:calc(88dvh - 86px);background:linear-gradient(#96cde4,#f8e7cd 75%,#efd5ae)}
+#live-window:has(canvas) img{width:100%;height:100%;opacity:0;touch-action:pan-y}
+#live-window canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.street-toggle[hidden],#street-views .street-toggle[hidden]{display:none}
+.street-toggle:not([hidden]){display:grid;place-items:center;flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#f2efea;color:#302f2d}
+.street-toggle .icon{width:16px;height:16px}
+.tour-top .street-toggle{margin-left:auto}
+#footbar .street-toggle{border:1px solid #ffffffab;background:#27170733;color:#fff;width:44px;height:44px}
+#footbar .street-toggle:hover,.street-toggle:hover{color:#fff;background:var(--accent)}
+#street-views .street-toggle:not([hidden]){padding:0;margin-right:4px}
+@media(max-width:760px){#footbar .street-toggle{height:38px;width:38px}.showroom:has(.street-toggle:not([hidden])) #markers{width:42vw}}
+@media(max-width:640px){#live-window:has(canvas){max-height:calc(84dvh - 137px)}.tour-top{gap:9px}}
+@media(max-width:390px){#footbar .street-toggle{width:33px;height:33px}}
