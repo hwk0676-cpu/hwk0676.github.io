@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#faf5eb">
+  <title>핏토 FEETO · 도봉구 양말상회</title>
+  <meta name="description" content="도봉구 양말 제조사 40곳이 함께 만든 핏토. 양말 카탈로그와 브랜드 이야기, 도봉구 양말상회의 3D 매장 투어와 방문 안내를 만나보세요.">
+  <meta property="og:title" content="핏토 FEETO · 도봉구 양말상회">
+  <meta property="og:description" content="도봉에서, 당신의 발끝까지. 핏토 양말과 만드는 사람들의 이야기.">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="./assets/feeto-knit.webp">
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="./still.js">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./views.css">
+  <link rel="stylesheet" href="./editorial.css">
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./journey.js"></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="pair" viewBox="0 0 53 48">
+    <g fill="currentColor" stroke="none"><path d="M13 3q0-2 2-2h11q2 0 2 2v21q0 7-8 11L12 39Q6 42 3 36t4-10l6-3Z" transform="rotate(-9 15 23)"/><path d="M34 8q0-2 2-2h11q2 0 2 2v20q0 7-7 11l-8 5q-7 4-10-3t4-10l6-4Z" transform="rotate(9 36 24)"/></g>
+    <path d="m10 11 17-2m8 4 17 3" fill="none" stroke="var(--stripe,#fff)" stroke-width="2.6"/>
+  </symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="m4 7.5-1 12A1.8 1.8 0 0 0 5 21h14a1.8 1.8 0 0 0 2-1.5l-1-12z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.9 9 5v10.2l-9 5-9-5V6.9L12 2Zm0 10.2 9-5.2M12 12.1l-9-5.2M12 12.1v10"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2.6-2.4-6.4-2.7-10-2v15c3.5-.8 7.6-.3 10 2 2.4-2.3 6.5-2.8 10-2V4c-3.6-.7-7.4-.4-10 2v15"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20.3 10c0 5.9-8.3 12-8.3 12S3.7 15.9 3.7 10a8.3 8.3 0 1 1 16.6 0Z"/><circle cx="12" cy="10" r="2.9"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+  <symbol id="flower" viewBox="0 0 40 40"><g stroke="none" fill="currentColor"><ellipse cx="20" cy="20" rx="7" ry="19.6"/><ellipse cx="20" cy="20" rx="7" ry="19.6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="7" ry="19.6" transform="rotate(120 20 20)"/><circle fill="#ffe266" cx="20" cy="20" r="5"/></g></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-1 1-.5l14 8q1 .5 0 1l-14 8q-1 .5-1-.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+</svg>
+<a class="skip" href="#collection">카탈로그로 건너뛰기</a>
+<header id="header">
+  <div class="frame headerbar">
+    <a class="wordmark" href="#top" aria-label="핏토 처음으로"><svg aria-hidden="true"><use href="#pair"/></svg>feeto</a>
+    <nav class="mainnav" aria-label="주 메뉴">
+      <a href="#collection">양말 카탈로그</a><a href="#brand">브랜드 이야기</a><a href="#history">핏토 연혁</a><a href="#visit">매장 안내</a>
+    </nav>
+    <div class="header-actions">
+      <a class="shop" href="https://feeto.co.kr/" target="_blank" rel="noopener" aria-label="핏토 공식몰 새 창에서 열기"><svg class="icon"><use href="#bag"/></svg>공식몰</a>
+      <button class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="전체 메뉴 열기"><svg class="icon" viewBox="0 0 24 24"><path d="M2 5.5h20M2 12h20M2 18.5h20"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="entrance" aria-label="핏토의 3D 브랜드 이야기">
+    <div id="viewport">
+      <div id="walk" aria-hidden="true"><canvas id="world"></canvas></div>
+      <div id="first">
+        <div id="art" role="img" aria-label="꽃 자수 중목, 초록 아가일 장목, 두 줄 발목 양말과 분홍색 실타래">
+         <canvas id="still"></canvas>
+        </div>
+        <div class="lead">
+          <div class="origin"><svg class="icon"><use href="#pin"/></svg> MADE IN DOBONG, SEOUL</div>
+          <h1 id="headline"><span lang="en">feeto</span><svg aria-hidden="true" viewBox="-24 -24 48 48" class="floret">
+          <g fill="currentColor"><ellipse rx="6.6" ry="12.5" cy="-10.6"/><ellipse rx="6.6" ry="12.5" cy="-10.6" transform="rotate(60)"/><ellipse rx="6.6" ry="12.5" cy="-10.6" transform="rotate(120)"/><ellipse rx="6.6" ry="12.5" cy="-10.6" transform="rotate(180)"/><ellipse rx="6.6" ry="12.5" cy="-10.6" transform="rotate(240)"/><ellipse rx="6.6" ry="12.5" cy="-10.6" transform="rotate(300)"/></g><circle r="6.4" fill="#ffd665"/></svg></h1>
+          <p class="slogan">도봉에서, 당신의 발끝까지.</p>
+          <p class="summary">짧은 덧신부터 포근한 장목까지.<br>도봉구 제조사 40곳이 함께 만든 핏토입니다.</p>
+          <div class="actions">
+            <button class="btn primary" data-tour="0"><svg class="icon"><use href="#cube"/></svg>3D 매장 투어</button>
+            <a class="catalog-link" href="#collection">카탈로그 보기</a>
+          </div>
+        </div>
+      </div>
+      <div id="caption" aria-live="polite"><span id="part" lang="en"></span><h2 id="cut"></h2><p id="detail"></p></div>
+      <div id="footbar">
+        <button id="explore" aria-label="다음 장면으로 스크롤"><i></i><span>SCROLL TO EXPLORE</span></button>
+        <div class="positions"><span id="step">01</span><nav id="markers" aria-label="장면 바로가기"></nav><span>08</span></div>
+        <button id="wide" aria-label="현재 장면에서 전체 투어 열기" data-tour="0"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section frame" id="collection" aria-labelledby="catalog-title">
+    <div class="section-head">
+      <div><div class="label">SOCK COLLECTION</div><h2 id="catalog-title">핏토 양말 카탈로그<svg class="bloom" aria-hidden="true"><use href="#flower"/></svg></h2></div>
+      <div class="filters" role="group" aria-label="제품 분류"><button aria-pressed="true">전체</button><button aria-pressed="false">베이직</button><button aria-pressed="false">패션</button><button aria-pressed="false">스포츠</button><button aria-pressed="false">캐릭터</button></div>
+    </div>
+    <div id="products" class="grid"></div>
+    <noscript><p>제품 사진과 상세 정보는 <a href="https://feeto.co.kr/">핏토 공식몰</a>에서 확인하세요.</p></noscript>
+    <p id="count" role="status" class="sr"></p>
+    <button class="btn more" id="more" aria-expanded="false" aria-controls="products"><span>제품 더 보기</span><svg class="icon"><use href="#plus"/></svg></button>
+  </section>
+
+  <section class="brand" id="brand" aria-labelledby="brand-title">
+    <div class="frame split section">
+      <div class="picture">
+        <img loading="lazy" width="1254" height="1254" src="./assets/yarn.webp" alt="편직기에 걸린 핑크, 아이보리, 라임색 원사 콘셉트 이미지">
+      </div>
+      <div class="prose">
+        <div class="label">OUR STORY</div>
+        <h2 id="brand-title">마흔 곳의 기술,<br>하나의 이름 핏토<span>.</span></h2>
+        <p>두툼한 스포츠 양말을 짜는 공장도, 작은 무늬를 촘촘히 새기는 공장도 있습니다. 도봉구의 양말 제조사 40곳은 저마다의 기술로 만든 양말에 ‘핏토’라는 이름을 함께 씁니다.</p>
+        <p>2024년 4월, 도봉에서 만든 양말을 한자리에서 고를 수 있는 양말상회가 문을 열었습니다. 그해 8월에는 공동브랜드 핏토를 선보였습니다.</p>
+        <div class="facts">
+          <div><b>40<small>곳</small></b><span>공동브랜드 참여 제조사</span></div>
+          <div><b>100<small>%</small></b><span>핏토 제품 도봉구 생산</span></div>
+        </div>
+        <div class="details-row">
+          <button data-dialog="makers" class="text">도봉의 제조사들</button>
+          <button data-dialog="identity" class="text">핏토와 양말상회</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" class="frame section history">
+    <div><div class="label">OUR HISTORY</div><h2>한 올씩 쌓아 온<br>핏토의 시간<span>.</span></h2></div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="frame section split">
+      <div class="prose">
+        <div class="label">VISIT US</div><h2>도봉구 양말상회<span>.</span></h2>
+        <p>도봉에서 만든 양말을 한자리에서 만나는 공동판매장입니다. 매장에서 직접 색과 길이를 비교하고 촉감을 느껴보세요.</p>
+        <dl class="location">
+          <div><dt>주소</dt><dd><span id="address">서울 도봉구 도봉로156길 17</span><br>희망플랫폼 2층 <button class="copy" id="copy">주소 복사</button></dd></div>
+          <div><dt>지하철</dt><dd>1호선 방학역 1번 출구에서 400m 직진 후 도봉로156길에서 오른쪽으로 100m</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn dark" href="https://map.naver.com/p/search/서울%20도봉구%20도봉로156길%2017" target="_blank" rel="noopener"><svg class="icon"><use href="#pin"/></svg>네이버 지도</a>
+          <button class="btn outline" data-tour="0"><svg class="icon"><use href="#cube"/></svg>3D 매장 투어</button>
+        </div>
+      </div>
+      <button class="picture shop-image" data-photo="entrance" aria-label="양말상회와 도봉 거리 모형 4장 크게 보기">
+        <img src="./assets/entrance.webp" alt="도봉2동 희망플랫폼 2층의 양말 그림이 있는 창과 양말상회 간판을 재현한 3D 외관" width="1920" height="1200" loading="lazy">
+        <span>양말상회와 도봉 거리 둘러보기 <svg class="icon"><use href="#plus"/></svg></span>
+      </button>
+    </div>
+  </section>
+</main>
+<footer><div class="frame footer">
+  <div><a class="wordmark" href="#top" aria-label="핏토 처음으로"><svg aria-hidden="true"><use href="#pair"/></svg>feeto</a><p>도봉구 양말상회 · 핏토 브랜드 카탈로그</p></div>
+  <div class="footlinks"><a href="https://feeto.co.kr/" target="_blank" rel="noopener">핏토 공식몰</a><button data-dialog="sources">자료 출처와 이용 안내</button><a href="#top">맨 위로</a></div>
+  <small>서울 도봉구 도봉로156길 17, 희망플랫폼 2층  ·  제품 사진 제공처는 핏토 공식몰입니다.</small>
+</div></footer>
+
+<dialog id="menu" aria-label="전체 메뉴"><div class="dialog-head"><a class="wordmark" href="#top" aria-label="핏토 처음으로"><svg aria-hidden="true"><use href="#pair"/></svg>feeto</a><button class="x" data-close aria-label="메뉴 닫기"></button></div><nav aria-label="모바일 메뉴"></nav></dialog>
+<dialog id="product" aria-labelledby="product-title">
+  <button class="x over" aria-label="상세 정보 닫기" data-close></button>
+  <div id="product-body"></div>
+</dialog>
+<dialog id="photo" aria-labelledby="picture-title">
+  <img alt=""><div class="dialog-head"><h3 id="picture-title" aria-live="polite"></h3>
+  <div id="street-views" hidden><button type="button" id="view-prev" aria-label="이전 거리 장면">‹</button><span id="view-index"></span><button type="button" id="view-next" aria-label="다음 거리 장면">›</button></div><button class="x" data-close aria-label="이미지 닫기"></button></div>
+</dialog>
+<dialog class="info" id="makers" aria-labelledby="makers-title">
+  <div class="dialog-head"><h3 id="makers-title">도봉의 양말 제조사들</h3><button class="x" data-close aria-label="닫기"></button></div>
+  <p>2023년 도봉구에는 양말 제조 사업체 약 200곳이 있었고, 약 600명이 양말 제조업에 종사했습니다. 도봉양말제조연합회에는 2024년 7월 기준 약 90곳이 참여했습니다.</p>
+  <h4>지역 제조사 24곳</h4>
+  <p>서울시양말제조지원센터 자료에 실린 지역 업체입니다. 핏토 참여 여부는 확인되지 않았습니다.</p>
+  <ul id="regional"></ul>
+  <a class="text" href="https://sssc.or.kr/bbs/board.php?bo_table=company" target="_blank" rel="noopener">지원센터 업체정보</a>
+</dialog>
+<dialog class="info" id="identity" aria-labelledby="design-title">
+  <div class="dialog-head"><h3 id="design-title">핏토와 양말상회</h3><button class="x" data-close aria-label="닫기"></button></div>
+  <div class="design-display">
+    <span class="wordmark"><svg aria-hidden="true"><use href="#pair"/></svg>feeto</span>
+    <img hidden src="./assets/entrance.webp" alt="희망플랫폼 2층의 도봉구 양말상회" loading="lazy">
+  </div>
+  <div class="details-row"><button data-logo="0" aria-pressed="true">이름의 뜻</button><button data-logo="1" aria-pressed="false">양말상회</button></div>
+  <p id="design-copy" aria-live="polite">‘핏토’라는 이름에는 발가락부터 뒤꿈치까지 발 전체를 감싼다는 뜻이 담겨 있습니다. 양말을 만드는 공장도, 짜는 방식도 다양하지만 핏토 한 켤레의 고향은 늘 서울 도봉구입니다.</p>
+  <button data-photo="store" class="text">길이별 양말 비교하기</button>
+  <button data-photo="entrance" class="text" hidden>양말상회 외관 크게 보기</button>
+</dialog>
+<dialog class="info" id="sources" aria-labelledby="sources-title">
+  <div class="dialog-head"><h3 id="sources-title">자료 출처와 이용 안내</h3><button class="x" data-close aria-label="닫기"></button></div>
+  <p>도봉양말제조연합회는 공동브랜드 핏토와 공동판매장 도봉구 양말상회를 운영합니다. 상품 구매와 상담은 핏토 공식몰에서 하실 수 있습니다.</p>
+  <p>3D 투어의 양말은 길이와 무늬를 비교하기 위한 예시입니다. 주변 상가와 도로, 표지판은 도봉구 거리의 분위기를 살려 재구성한 모형입니다. 매장은 희망플랫폼을 참고해 구성했으며 실제 2층으로 올라가는 길과 진열 모습은 다를 수 있습니다. 제품 사진과 상세 정보는 카탈로그에서 확인하세요.</p>
+  <ul id="source-list"></ul>
+  <h3>희망플랫폼과 양말상회</h3>
+  <p class="references"><a href="https://mediahub.seoul.go.kr/archives/2011563" target="_blank" rel="noopener">서울시 · 매장 외관과 창가 진열 사진</a>
+  <a href="https://www.mk.co.kr/en/society/11101614" target="_blank" rel="noopener">매일경제 · 양말상회 모서리 창과 간판 사진</a>
+  <a href="https://www.dobong.go.kr/dong/bbs.asp?bmode=D&amp;code=10009738&amp;intPage=7&amp;pcode=12726612" target="_blank" rel="noopener">도봉구 · 개소 안내와 판매 품목</a></p>
+</dialog>
+<dialog id="tour" aria-labelledby="tour-title">
+  <div class="tour-shell">
+    <div class="tour-top"><div><svg class="icon"><use href="#cube"/></svg><strong id="tour-title">3D 매장 투어</strong></div><button data-close class="x" aria-label="투어 닫기"></button></div>
+    <div class="stage" id="stage">
+      
+      <div id="loading" role="status">매장 준비 중…</div>
+    </div>
+    <div class="tour-controls">
+      <div class="tour-description" aria-live="polite"><h3 id="scene-name"></h3><p id="scene-info"></p></div>
+      <div class="tour-actions">
+        <button class="auto" id="auto" aria-pressed="false"><svg class="icon"><use href="#play"/></svg><span>자동 투어</span></button>
+        <button id="prev">이전</button><button id="next">다음</button>
+      </div>
+      <nav id="chapters" aria-label="3D 공간 선택"></nav>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
