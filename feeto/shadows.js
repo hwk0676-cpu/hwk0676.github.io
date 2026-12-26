@@ -27,13 +27,15 @@ export function shadowKit({store,front,logo,makers,map,archive}){
   for(let [tx,tz] of [[2.714,5.65],[4.63,6.13],[5.22,6.49],[6.646,7.944]]){
    shadow(front,tx*s+.186,.068,tz-.12,2.62,1.82,.56)
   }
-  for(let j of [-1,1])shadow(logo,s*2.268+j*.9-.21,1.315,-1.294,1.096,.783,.57)
   shadow(makers,s*4.476,.096,-.595,2.85,2.26,.51)
  }
- for(let i=0;i<7;i++)shadow(archive,(i-3)*1.391-.153,1.167,-1.884,1.14,.882,.55)
+ for(let i=-3;i<=3;i++){
+   shadow(archive,i*1.423,2.12,-1.818,2.01,1.901,.42)
+   shadow(archive,i*1.423,2.232,-1.818,1.186,1.03,.37)
+ }
+ shadow(logo,1.965,1.012,-1.18,2.241,1.375,.339)
  shadow(store,.17,.073,.11,8.4,4.95,.23)
  shadow(front,-3.32,.068,6.766,1.572,1.408,.68)
  shadow(front,3.58,.065,6.856,3.855,.836,.58)
- shadow(logo,.12,.092,-.32,3.554,1.191,.54)
  shadow(map,.193,-.078,.22,15,12.3,.24)
 }

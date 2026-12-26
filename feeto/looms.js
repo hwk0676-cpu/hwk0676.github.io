@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.min.js'
 const gold=0xd0a469,ivory=0xffe8bd,iron=0x26433e,copper=0xa76c46,white=0xfff4dd
 // All cross-sections are specified from the underside to the lip.
-export function workshop({mesh,b,group,thread,plate,bar,metal}){
+export function workshop({mesh,b,group,thread,plate,bar,metal,animate}){
  const forms=new Map()
  function lathe(parent,x,y,z,path,color,finish=-5,n=28){
   const key=path.join(':')+n
@@ -88,6 +88,7 @@ export function workshop({mesh,b,group,thread,plate,bar,metal}){
    metal(p,x,1.268,.763,.058,.042,[0xf74847,ivory,0xabe359][j])
   }
   const wheel=group(p,-d*.713,1.531,.381);wheel.rotation.y=-d*.55
+  animate(wheel,'Flywheel',t=>wheel.rotation.z=d*(t*1.76+.19*Math.sin(2.72*t)))
   metal(wheel,0,0,-.116,.045,.46,gold).rotation.x=Math.PI/2
   eyelet(wheel,0,0,.141,.181,gold)
   for(let j=0;j<3;j++)bar(wheel,0,0,.137,.361,.019,.026,ivory).rotation.z=j*Math.PI/3

@@ -45,11 +45,6 @@ export function retail({store,box,slat,plant,group,thread,beam,plate,drum,folded
   bag(p,-.655,0,0,.31,s<0?cream:berry)
   for(let j=0;j<3;j++)parcel(p,.672,j*.25,0,-.1+j*.09,[teal,cream,berry][j])
  }
- const poster=group(store,-5.509,2.33,3.477);poster.rotation.y=Math.PI/2
- box(poster,0,0,0,1.96,2.97,.075,oak,-2);box(poster,0,0,.045,1.834,2.832,.025,0xf5bfc3,-3)
- plate(poster,'feeto',0,.881,.074,1.62,.76,{wordmark:true,color:'#be2451'})
- flower(poster,0,-.198,.081,.665,berry)
- plate(poster,'KNIT IN DOBONG',0,-1.145,.088,1.42,.185,{color:'#482d21'})
  for(let i=-1;i<=1;i++){
   const h=group(store,i*3.21,4.375,.18)
   slat(h,0,0,0,.075,.06,6.048,teal,-5)

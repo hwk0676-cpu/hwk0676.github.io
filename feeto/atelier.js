@@ -108,20 +108,54 @@ export function makeAtelier({front,store,b,mesh,sock,plate,thread,yarn,gl}){
   drum(store,0,2.75,-3.53,1.716,.186,0x2b6150,0,1,80).rotation.x=Math.PI/2
   const arc=new T.Mesh(new T.TorusGeometry(1.595,.025,8,64,Math.PI),new T.MeshStandardMaterial({color:gold}))
   arc.position.set(0,2.75,-3.42);store.add(skin(arc,-5))
+  for(let i=0;i<3;i++){
+    const r=1.537-i*.06
+    skin(mesh(store,new T.TorusGeometry(r,.012,6,64,Math.PI),[0xffcd80,0x3e8773,0x5c957e][i],0,2.75,-3.418),i?-7:-5)
+    for(let d of [-1,1])slat(store,r*d,1.968,-3.423,.018,1.56,.023,i?0x629a7e:gold,-5)
+  }
   for(let s of [-1,1])slat(store,s*1.595,1.41,-3.42,.042,2.68,.044,gold,-5)
-  plate(store,'feeto',.238,3.457,-3.393,1.736,.847,{color:'#fff5d9',wordmark:true})
-  plate(store,'MADE IN DOBONG',.198,2.977,-3.388,1.51,.155,{color:'#ffd495'})
+  plate(store,'feeto',.058,3.457,-3.393,1.736,.847,{color:'#fff5d9',wordmark:true})
+  plate(store,'MADE IN DOBONG',.053,2.977,-3.388,1.51,.155,{color:'#ffd495'})
   box(store,0,0.617,-3.04,3.39,1.105,.85,0xc1895f,-2)
   box(store,0,1.22,-3.03,3.4,.084,.9,cream)
   for(let i=-4;i<=4;i++)spool(store,i*.332,1.266,-3,.33+.18*Math.cos(i*.97),.135,palette[i+5])
-  for(let i=0;i<3;i++){
-    const wall=group(store,-5.474,0,-1.91+i*1.94);wall.rotation.y=Math.PI/2
-    box(wall,0,2.21,0,1.78,2.93,.16,[0xffcfcb,0xa7cebf,0xf8d082][i])
-    box(wall,0,.714,.24,1.88,.08,.71,0xa8714d,-2)
-    for(let j of [-1,1])for(let k=0;k<2;k++){
-      const x=j*.43
-      hanging(wall,x-.118,2.226+k*1.27,palette[11-i*3-k-(j>0?2:0)],sock,i*4+2*k+(j>0?1:0))
+  // Turn the long shop wall into a sample library. Interlocking loops are full relief.
+  const left=group(store,-5.467,0,.731);left.rotation.y=Math.PI/2
+  box(left,0,2.198,0,7.562,3.55,.159,0x164a42,-7)
+  for(let j=0;j<74;j++)slat(left,(j-36.5)*.101,2.294,.086,.043,3.062,.033,0x25584e,-2)
+  for(let y of [.473,.895,3.848,3.991]){
+    box(left,0,y,.214,7.688,.096,.663,0xb47749,-2)
+    slat(left,0,y-.071,.45,7.534,.026,.039,0xffce8b,-9)
+  }
+  for(let x of [-3.727,-1.877,.002,1.886,3.722]){
+    box(left,x,2.221,.187,.086,3.426,.511,0xdba56e,-2)
+    slat(left,x,2.247,.448,.022,3.414,.023,gold,-5)
+  }
+  for(let i=0;i<4;i++){
+    const wall=group(left,2.809-i*1.872,0,0)
+    if(i===3){
+      plate(wall,'실에서 양말로',0,3.516,.142,1.5,.272,{color:'#fff4dc'})
+      // Twelve courses of dyed yarn, each leg weaving in front of and behind the next.
+      for(let col=-2;col<=2;col++)for(let row=0;row<8;row++){
+        const x=col*.283,y=1.404+.214*row
+        const c=[0xc92051,0xe57152,0xf7ba65,0xffe4b2,0x8bb99c,0x55a294,0x6f96ac,0xf9d4a1][row]
+        const loop=thread(wall,[[x-.141,y,.212],[x-.133,y+.078,.252],[x-.04,y+.261,.269],[x-.071,y+.387,.194],[x,y+.444,.183],[x+.071,y+.387,.194],[x+.04,y+.261,.269],[x+.133,y+.078,.252],[x+.141,y,.212]],.038,c)
+        skin(loop,-7)
+      }
+      for(let j=-2;j<=2;j++)spool(wall,.281*j,.946,.331,.353,.11,[0xcd1a50,0xe57152,0xf7ba65,0x8bb99c,0x6f96ac][j+2])
+    }else{
+      for(let k=0;k<2;k++){
+        const y=2.314+k*1.364
+        beam(wall,[-.89,y,.147],[.89,y,.147],.023,gold,-5)
+        for(let j of [-1,1])hanging(wall,j*.424-.103,y,palette[11-i*3-k-(j>0?2:0)],sock,i*4+2*k+(j>0?1:0))
+      }
     }
+    for(let j=-2;j<=2;j++)for(let k=0;k<2;k++)folded(wall,j*.326,.585+k*.137,.233,.306,palette[(i*4+j+3)%14],k===1)
+  }
+  for(let j=-4;j<=4;j++) {
+    const x=j*.332
+    const cord=thread(store,[[x,1.665+.18*Math.cos(j*.97),-3],[x*.986,2.069,-3.179],[x*.739,2.55,-3.29],[x*.494,2.77,-3.37]],.009,palette[j+5])
+    skin(cord,-7);bead(store,x*.494,2.77,-3.364,.022,.022,.021,gold,-5)
   }
   // Fluted display island, turned edge and inset brass rails.
   const island=group(store,0,0,.095)
@@ -142,7 +176,9 @@ export function makeAtelier({front,store,b,mesh,sock,plate,thread,yarn,gl}){
     const x=i*.824, high=i<0?.16:0
     const top=pad(store,x,1.229,.13,.085+high)
     const highCut=i<0
-    sock(store,x+.242,top+.001,-.038,.89,highCut?0xfff3dd:0x205849,highCut?0xb22043:0xa9cfa5,Math.PI+(highCut?.729:.878),{height:highCut?37:31,design:highCut?2:1,third:highCut?0x173d42:0x1a3640})
+    const model=sock(store,x+.242,top+.001,-.038,.89,highCut?0xfff3dd:0x205849,highCut?0xb22043:0xa9cfa5,Math.PI+(highCut?.729:.878),{height:highCut?37:31,design:highCut?2:1,third:highCut?0x173d42:0x1a3640})
+    const base=model.rotation.y
+    model.name='Turntable';model.userData.animate=t=>model.rotation.y=base+.206*Math.sin(t*.72+2*i)
   }
   for(let s of [-1,1]){
     const x=1.858*s
@@ -151,7 +187,7 @@ export function makeAtelier({front,store,b,mesh,sock,plate,thread,yarn,gl}){
     drum(prop,0,.009,0,.081,.018,gold,-5,1,20)
     drum(prop,0,.132,0,.014,.243,gold,-5,1,12)
     sock(store,x+.105,1.518,.102,.594,s<0?0x87b1cd:0xebbb61,s<0?0x2a5071:0xd75547,Math.PI+(s<0?1.27:1.064),{height:s<0?19.6:24,design:s<0?3:4,third:cream,lod:true})
-    plant(store,s*3.58,.063,-1.35,1.31,true)
+    plant(store,s*3.58,.063,-1.35,1.31,false)
     const display=group(store,s*2.74,0,4.33)
     box(display,0,.505,0,2.29,.87,.797,0x824833,-2)
     box(display,0,.972,0,2.43,.088,.91,0xd6965a,-2)

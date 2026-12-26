@@ -1,5 +1,5 @@
 import {still} from './still.js'
-import {scenes,getScene} from './tour.js'
+import {scenes,getScene,details} from './tour.js'
 const $=id=>document.getElementById(id),root=$('entrance'),frame=$('viewport'),nav=$('markers')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x))
@@ -22,7 +22,9 @@ $('explore').onclick=()=>{
 }
 function present(settled){
  const intro=ease((t-.008)/.179)
- const i=Math.round(t)
+ const i=t>3.49&&t<3.58?3:Math.round(t)
+ const samples=t>4.288&&t<4.766
+ const key=samples?'samples':i
  frame.style.setProperty('--advance',intro)
  frame.style.setProperty('--progress',(12.5+t/8*100)+'%')
  frame.classList.toggle('inside',t>.65&&t<4.85)
@@ -34,17 +36,24 @@ function present(settled){
  $('header').classList.toggle('clear-sign',(t>.107&&t<.54)||(t>4.73&&t<5.01))
  $('header').classList.toggle('approaching',t>4.69&&t<4.99)
  $('header').classList.toggle('in-world',t>.12&&scrollY<length+12)
- if(i!==active){
-  active=i
+ if(key!==active){
+  active=key
+  details($('read-here'),key)
   $('part').textContent=en[i]
   $('cut').textContent=scenes[i][1];$('detail').textContent=scenes[i][2]
-  $('wide').dataset.tour=i
+  if(samples){
+   $('part').textContent='KNIT STUDY'
+   $('cut').textContent='실에서 양말로'
+   $('detail').textContent='실 한 올이 고리를 만들고, 다음 줄의 실이 그 고리를 통과합니다. 벽면에 크게 펼친 짜임을 양말의 골지와 비교해 보세요.'
+  }
+  $('wide').dataset.tour=samples?1:i
   $('step').textContent=String(i+1).padStart(2,'0')
   ;[...nav.children].forEach((el,k)=>{if(k===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')})
  }
- const alpha=intro*(1-ease((Math.abs(t-i)-.398)/.101))
+ const alpha=samples?ease((t-4.288)/.069)*ease((4.766-t)/.076):t>4.2&&t<4.289?1-ease((t-4.2)/.088):intro*(1-ease((Math.abs(t-i)-.398)/.101))
  // Reading at rest remains possible even at the midpoint between chapters.
  $('caption').classList.toggle('reading',settled&&t>.2&&alpha<.99)
+ $('caption').inert=alpha<.55&&!settled
  $('caption').style.opacity=alpha
  $('caption').style.transform='translateY('+(1-alpha)*14+'px)'
  $('explore').querySelector('span').textContent=t>6.95?'SOCK COLLECTION':'SCROLL TO EXPLORE'
@@ -76,7 +85,6 @@ measure()
 async function init(){
  try{
   model=await getScene()
-  model.timeline(4);model.identity(1)
   if(!$('tour').open){model.resize();model.move(t)}
   root.classList.add('ready')
   measure()

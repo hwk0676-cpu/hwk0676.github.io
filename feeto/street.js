@@ -5,6 +5,8 @@ import * as T from './vendor/three.module.min.js'
 function shopGlass(){
  return new T.ShaderMaterial({
    transparent:true,depthWrite:false,side:T.FrontSide,
+   uniforms:{cars:{value:Array.from({length:5},()=>new T.Vector3(80,16,1.32))},
+    paints:{value:Array.from({length:5},()=>new T.Color())}},
    vertexShader:`
     varying vec3 pos;
     void main(){
@@ -13,6 +15,7 @@ function shopGlass(){
       gl_Position=projectionMatrix*viewMatrix*p;
     }`,
    fragmentShader:`
+    uniform vec3 cars[5],paints[5];
     varying vec3 pos;
     void main(){
       vec3 eye=normalize(cameraPosition-pos);
@@ -25,6 +28,18 @@ function shopGlass(){
       reflection=mix(reflection,vec3(.35,.5,.51),buildings*.63);
       float lower=(1.-smoothstep(3.,3.2,pos.y))*smoothstep(2.9,7.,length(cameraPosition-pos));
       reflection=mix(reflection,vec3(.11,.155,.164),lower*.68);
+      // Mirror the road at the depth of each passing car, including its tinted windows.
+      if(pos.y<3.2 && ray.z>.21 && cameraPosition.z>6.){
+        for(int i=0;i<5;i++){
+          vec2 off=pos.xy+ray.xy*((cars[i].y-pos.z)/ray.z);
+          float u=abs(off.x-cars[i].x),h=cars[i].z-.49*smoothstep(.88,1.79,u);
+          float edge=1.-smoothstep(1.9,2.11,u);
+          float mask=edge*smoothstep(.025,.18,off.y)*(1.-smoothstep(h-.07,h+.02,off.y));
+          float tint=smoothstep(.74,.84,off.y)*(1.-smoothstep(h-.164,h-.031,off.y));
+          vec3 coat=mix(paints[i],vec3(.118,.18,.209),tint);
+          reflection=mix(reflection,coat,.49*mask*lower);
+        }
+      }
       float seam=ray.x-.42*ray.y;
       float sheen=smoothstep(.25,.28,seam)-smoothstep(.34,.37,seam);
       sheen+=smoothstep(.38,.39,seam)-smoothstep(.396,.405,seam);
@@ -86,7 +101,8 @@ export function buildStreet({tree,front:g,box,slat,bead,drum,beam,rim,flower,pla
  box(face,0,0,0,.925,1.211,.081,0xab7352,-2)
  box(face,0,0,.046,.829,1.113,.025,dark)
  plate(face,'feeto',0,.315,.067,.633,.276,{wordmark:true,color:'#fff4cf'})
- flower(face,0,-.033,.079,.171,0xf45a85)
+ thread(face,[[-.143,-.153,.092],[-.05,-.053,.092],[.04,.041,.092],[.145,.109,.092]],.022,pale)
+ thread(face,[[.013,.11,.092],[.144,.112,.092],[.148,-.027,.092]],.022,pale)
  plate(face,'양말상회  2F',0,-.347,.072,.714,.163,{color:'#fcdfaa'})
  // A parked mint bicycle in front of the windows.
  const bike=group(g,3.636,.073,6.832)

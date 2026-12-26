@@ -3,15 +3,23 @@ export const scenes=[
  ['입구','도봉구 양말상회','벽돌 건물 모서리, 분홍색과 연두색 양말이 그려진 창이 보이시나요? 도봉2동 희망플랫폼 2층에 동네 공장들이 함께 쓰는 매장이 있습니다.',0],
  ['매장','취향대로 고르는 한 켤레','운동화 안에 쏙 숨는 덧신부터 종아리를 감싸는 장목까지. 같은 길이라도 골지의 폭, 발목을 잡아 주는 시보리, 발끝의 배색에 따라 느낌이 달라집니다.',1],
  ['연혁','핏토가 걸어온 길','2022년, 양말 제조사 25곳이 제품을 함께 알리기 위해 연합회를 세웠습니다. 2024년 4월에 양말상회를 열고, 그해 8월 공동 브랜드 핏토를 선보였습니다.',2],
- ['브랜드','핏토라는 이름','‘핏토’에는 발가락부터 뒤꿈치까지 발 전체를 감싼다는 뜻이 담겨 있습니다. 두툼한 스포츠 양말도, 얇은 덧신도 핏토라는 이름이 붙은 양말은 모두 도봉구에서 만듭니다.',3],
- ['제조사','양말을 만드는 사람들','선반에 놓인 실타래 하나하나가 핏토에 참여하는 공장 한 곳을 뜻합니다. 실의 굵기를 고르고, 무늬를 맞추고, 발끝을 잇는 기술이 도봉의 공장 40곳에 쌓여 있습니다.',4],
+ ['브랜드','핏토라는 이름','핏토에는 발가락부터 뒤꿈치까지 발 전체를 감싼다는 뜻이 담겨 있습니다. 앞코의 이음선은 발가락을 따라 휘고, 뒤꿈치는 발의 곡선에 맞춰 둥글게 짜여 있습니다.',3],
+ ['제조사','양말을 만드는 사람들','왼쪽 실타래 40개는 핏토에 참여하는 제조사 40곳을 뜻합니다. 오른쪽 선반에는 도봉 지역 업체 24곳의 상호와 편직, 자수, 논슬립 등 각 업체가 맡는 공정을 담았습니다.',4],
  ['도봉','양말의 도시, 도봉','1970년대부터 창동과 방학동 일대에 작은 양말 공장이 모이기 시작했습니다. 골목마다 이어져 온 제조 기술을 이제 양말상회에서 한 켤레씩 만나볼 수 있습니다.',5],
  ['서울','서울 속 도봉구','서울의 북동쪽, 붉은 실로 가장자리를 수놓은 곳이 도봉구입니다. 동네 곳곳에서 만든 양말이 방학역 근처의 공동판매장으로 모입니다.',6],
  ['확대','양말상회 가는 길','방학역 1번 출구에서 도봉로156길로 들어오세요. 17번지 희망플랫폼 2층에서 직접 원단을 만져 보고 길이와 색을 비교할 수 있습니다.',7]
 ]
+export function details(button,i){
+ const entry=({2:['milestones','연혁 자세히'],3:['identity','브랜드 이야기'],4:['makers','상호·공정 보기']})[i]
+ button.hidden=!entry
+ if(!entry){button.dataset.dialog="";return}
+ button.dataset.dialog=entry[0]
+ button.textContent=entry[1]
+}
 const tour=$('tour'),nav=$('chapters'),stage=$('stage'),canvas=$('world')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const auto=$('auto')
+$('read-tour').addEventListener('click',pause)
 let current=0,pos=0,raf=0,timer=0,playing=false,scene,loading
 function pause(){
   clearTimeout(timer)
@@ -22,6 +30,7 @@ function pause(){
 }
 function label(i){
   current=i
+  details($('read-tour'),i)
   $('scene-name').textContent=scenes[i][1]
   $('scene-info').textContent=scenes[i][2]
   $('next').textContent=i===scenes.length-1?'처음':'다음'
@@ -135,8 +144,6 @@ export async function start(index){
     if(!tour.open)return
     stage.classList.remove('failed')
     scene.resize()
-    scene.timeline(4)
-    scene.identity(1)
     render(scenes[current][3])
     $('loading').hidden=true
     autoplay()

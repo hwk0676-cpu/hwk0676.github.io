@@ -71,7 +71,7 @@ const sources = [
     "https://sssc.or.kr/bbs/board.php?bo_table=company"
   ]
 ]
-const manufacturers = '대경섬유, 경진섬유, 용건양말, 신화섬유, 세정섬유, 미광양말, 동해섬유, 대한섬유, 상덕섬유, 비제이섬유, 세현섬유, 우신2013, 유진섬유, K-섬유, 한양실업, 원섬유, 다수양말, 대안섬유, 유나섬유, 태우산업, 에이스섬유, 명신논슬립, 성진섬유, 도봉실업'.split(', ')
+import {manufacturers,techniques} from './register.js'
 
 
 
@@ -183,19 +183,21 @@ all('[data-photo]').forEach(b=>b.onclick=()=>{
  openDialog('photo')
  if(!store)enterStreet()
 })
-$('regional').innerHTML=manufacturers.map(n=>'<li>'+n+'</li>').join('')
+$('regional').innerHTML=manufacturers.map((n,i)=>'<li><strong>'+n+'</strong><span>'+techniques[i]+'</span></li>').join('')
 $('source-list').innerHTML=sources.map(([title,url])=>'<li><a href="'+url+'" target="_blank" rel="noopener">'+title+'</a></li>').join('')
 const buttons=all('[data-logo]')
 const brandStory=$('design-copy').textContent
 buttons.forEach(button=>button.onclick=()=>{
   const store=button.dataset.logo==='1'
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
-  document.querySelector('.design-display .wordmark').hidden=store
-  document.querySelector('.design-display img').hidden=!store
+  document.querySelector('.design-display .knit-detail').hidden=store
+  document.querySelector('.design-display .shop-detail').hidden=!store
   document.querySelector('#identity [data-photo="store"]').hidden=store
   document.querySelector('#identity [data-photo="entrance"]').hidden=!store
   $('design-copy').textContent=store?'도봉양말제조연합회가 운영하는 공동판매장입니다. 방학역 인근 희망플랫폼 2층에서 여러 공장이 만든 양말을 나란히 놓고 길이와 두께, 발목의 조임을 비교해 보세요.':brandStory
 })
+$('chronology').innerHTML=historyItems.map(([date,title,copy])=>
+ '<li><time datetime="'+date.replace('.','-')+'">'+date+'</time><div><strong>'+title+'</strong><p>'+copy+'</p></div></li>').join('')
 $('timeline').innerHTML=historyItems.map(([date,title,copy],i)=>
  '<details name="history" '+(i===0?'open':'')+'><summary><time datetime="'+date.replace('.','-')+'">'+date+'</time>'+title+icon('plus')+'</summary><p>'+copy+'</p></details>').join('')
 let resetCopy

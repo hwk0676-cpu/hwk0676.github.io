@@ -63,7 +63,7 @@ export function vehicles(g,a){
   const p=group(g,x,y,z,dir)
   p.scale.setScalar(scale)
   p.name='Traffic / '+variant
-  p.userData.traffic={sign:dir===0?1:-1,variant}
+  p.userData.traffic={sign:dir===0?1:-1,variant,tone}
   const close=scale>.82,van=variant==='van',estate=variant==='estate',cab=variant==='taxi'
   const belt=van?.993:estate?.929:.87,top=van?1.826:estate?1.548:1.416
   const rear=van?-1.979:estate?-1.91:-1.576

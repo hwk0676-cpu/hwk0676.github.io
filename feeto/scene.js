@@ -1,4 +1,4 @@
-import {streetMotion,breeze} from './air.js'
+import {streetMotion,breeze,drift} from './air.js'
 import {shadowKit} from './shadows.js'
 import {galleryKit} from './gallery.js'
 import {neighborhood,seoul} from './city.js'
@@ -139,7 +139,7 @@ function yarn(g,x,y,z,r,c){
  }
  return roll
 }
-const historyCards=[],identityObjects=[];
+
 import {software} from './software.js';
 export function createExperience(canvas,bake){
 const world=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.037,1800);
@@ -153,7 +153,7 @@ const front=new T.Group();front.name='Shop exterior';
 
 const white=0xfff5da,steel=0x243c3c,aqua=0x548fa6,coral=0xff5572;
 const store=new T.Group(),map=new T.Group()
-const [archive,logo,makers]=galleryKit({b,mesh,plate,thread,sock,yarn,cyl,historyCards,identityObjects})
+const [archive,logo,makers]=galleryKit({b,mesh,plate,thread,sock,yarn,cyl})
 const doors=makeAtelier({front,store,b,mesh,sock,plate,thread,yarn,gl})
 const town=new T.Group();town.name='Dobong';world.add(town,map);
 town.add(front,store,archive,logo,makers);
@@ -209,18 +209,30 @@ town.traverse(o=>{
 
 if(bake&&bake.length!==start&&bake.length!==start+1024*1024)console.warn('Unexpected lighting mesh size',start,bake.length)
 if(gl&&bake?.length===start+1024*1024)useLightAtlas(bake.subarray(start))
-let traffic,wind
+let traffic,wind,leaves
+const movements=[]
 if(gl){
  traffic=streetMotion(gl,town,district)
  wind=breeze(town)
  shadowKit({store,front,logo,makers,map,archive})
- const dynamic=new Set([...historyCards,...identityObjects])
+ const dynamic=new Set()
+ // Batch moving assemblies in local coordinates, retaining their pivot and parent.
+ town.traverse(o=>{if(o.userData.animate)movements.push(o)})
+ for(const o of movements){
+   if(o.isMesh||o.children.every(c=>c.userData.cotton))dynamic.add(o)
+   else {
+    const batch=mergeRoom(o,doors,dynamic)
+    dynamic.add(batch)
+   }
+ }
+
  for(const room of [front,store,archive,logo,makers,district,gallery]){
    const runs=instanceRuns(room,doors,dynamic)
    mergeRoom(room,doors,dynamic)
    for(const batch of runs)room.add(batch)
  }
  traffic.restore()
+ leaves=drift(front)
 }
 const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
 
@@ -231,36 +243,39 @@ let last=-1,previous=0,slowFrames=0,scale=1
 const media=gl?matchMedia('(prefers-reduced-motion: reduce)'):null
 let preview=-1,clock=0,stamp=null,lastMove=-Infinity,frame=0,paused=!!media?.matches,contextOK=true
 const exterior=()=>preview>=0||(last>=0&&last<.48)||(last>4.75&&last<5.86)
+const animated=()=>preview>=0||(last>=0&&last<5.86)
 const buttons=gl?[...document.querySelectorAll('[data-street-motion]')]:[]
 let lastControls=''
 function controls(){
  if(!gl)return
  const mode=preview>=0?'view':canvas.parentElement?.id==='stage'?'tour':'walk'
- const show=exterior()&&(mode!=='walk'||last>.156)
- const key=mode+'/'+show+'/'+paused
+ const show=animated()&&(mode!=='walk'||last>.156)
+ const key=mode+exterior()+'/'+show+'/'+paused
  if(lastControls===key)return
  lastControls=key
  for(const button of buttons){
    button.hidden=!show||button.dataset.streetMotion!==mode
-   const text=paused?'거리 움직임 재생':'거리 움직임 일시 정지'
+   const text=(exterior()?'거리':'전시')+(paused?' 움직임 재생':' 움직임 일시 정지')
    button.setAttribute('aria-label',text)
    button.title=text
    button.querySelector('use').setAttribute('href',paused?'#play':'#pause')
  }
 }
 function available(){
- if(!gl||!contextOK||document.hidden||paused||!exterior()||!canvas.isConnected)return false
+ if(!gl||!contextOK||document.hidden||paused||!animated()||!canvas.isConnected)return false
  const host=canvas.parentElement?.id
  if(host==='live-window')return preview>=0&&document.getElementById('photo').open
- if(host==='stage')return document.getElementById('tour').open
+ if(host==='stage')return document.getElementById('tour').open&&!document.querySelector('dialog.info[open]')
  return host==='walk'&&last>.008&&!document.querySelector('dialog[open]')
 }
 function sample(now){
  if(!available()){stamp=null;return}
  if(stamp!==null)clock+=Math.max(0,Math.min(.085,(now-stamp)/1000))
  stamp=now
- traffic.update(clock)
- wind(clock)
+ if(exterior()){
+  traffic.update(clock)
+  wind(clock);leaves(clock)
+ }else for(const o of movements)o.userData.animate(clock)
 }
 function schedule(){
  controls()
@@ -286,7 +301,7 @@ function setPaused(value){
 }
 if(gl){
  traffic.update(0)
- wind(0)
+ wind(0);leaves(0)
  for(const button of buttons)button.addEventListener('click',()=>setPaused(!paused))
  media.addEventListener('change',()=>setPaused(media.matches))
  document.addEventListener('visibilitychange',schedule)
@@ -327,6 +342,13 @@ function move(t){
  last=t
 
  positionCamera(cam,canvas,t,doors)
+ // Reserve the lower part of the viewport for captions without moving the dolly.
+ const display=ease((t-1.75)/.25)*(1-ease((t-4.04)/.26))
+ if(display&&canvas.parentElement?.id==='walk'){
+   const rise=display*(.048+.026*(1-ease(Math.abs(t-2)/.27))+.038*(1-ease((cam.aspect-.59)/.64)))
+   cam.projectionMatrix.elements[9]-=2*rise
+   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
+ }
  // Make room for the traffic at the bottom of a wide tour viewport.
  if(preview<0&&canvas.parentElement?.id==='stage'){
   const amount=ease((cam.aspect-1.08)/.6)*Math.max(1-ease(t/.39),1-ease(Math.abs(5-t)/.255))
@@ -354,6 +376,6 @@ function move(t){
  if(gl){lastMove=performance.now();sample(lastMove);schedule()}
  draw(t,world,cam,false)
 }
-return {world,cam,gl,move,resize,streetView,hardware:!!gl,timeline(i){historyCards.forEach((m,k)=>m.material=mat(i===k?0xffb6c6:P.white));last=-1},identity(i){identityObjects.forEach((m,k)=>m.material=mat(i===k?0xfbc9d4:P.white));last=-1}}
+return {world,cam,gl,move,resize,streetView,hardware:!!gl}
 }
 

@@ -91,6 +91,8 @@ export function fittings({skin,mesh,box,slat,bead,beam,group,plate,drum,thread,r
   m.position.y=-.223
   m.scale.z*=.57
   m.rotation.z=.048
+  m.name='Sock sample';m.userData.animate=t=>m.rotation.z=.048+.061*Math.sin(.97*t+index*.48)*(.64+.36*Math.cos(t*1.27))
+
   plate(hook,'feeto',0,-.168,.41,.241,.108,{wordmark:true,color:'#97344c'})
  }
  return {turn,shade,pad,folded,hanging}

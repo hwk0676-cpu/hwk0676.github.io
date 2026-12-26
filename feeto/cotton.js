@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.min.js'
 import {section} from './sock.js'
-import {jersey,daisies} from './fibre.js'
+import {jersey} from './fibre.js'
 const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),bell=x=>Math.exp(-x*x)
 const tau=2*Math.PI,forms=new Map(),fabrics=new Map()
 const measure=t=>{const [x0,h0,x1,h1,w]=section(t);return {x0,h0,x1,h1,w,h:(h0+h1)/2,t}}
@@ -196,14 +196,7 @@ export function crew(base,accent,large=false,height=34,design=0,third=0xfff5e4){
   const sample=large==="sample"
   const g=sample?body(64,2,height):body(large?240:120,large?8:4,height)
   const sock=new T.Mesh(g,clothColor(base,accent,design,third))
-  sock.userData.cotton=true;sock.castShadow=sock.receiveShadow=true;sock.name='FEETO / '+['Floral','Argyle','Athletic','Dots','Stripe','Contrast welt','Plain'][design]
-  if(!sample&&design===0){
-  const patch=daisies((a,_,h)=>{
-   const p=surface(a,sampleHeight(h),undefined,.079,height)
-   return new T.Vector3(p.x,p.y,p.z)
-  },accent,large)
-  sock.add(patch)
-  }
+  sock.userData.cotton=true;sock.castShadow=sock.receiveShadow=true;sock.name='FEETO / '+['Varsity','Argyle','Athletic','Dots','Stripe','Contrast welt','Plain'][design]
   if(large===true)sock.add(nap(g,base,accent,design))
   fabrics.set(id,sock)
  }

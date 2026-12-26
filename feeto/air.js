@@ -58,6 +58,12 @@ export function streetMotion(renderer,town,district){
   const radius=body.scale.x*.337
   actors.push({body,wheels,home,main,sign,phase,pace,lights,radius,index:i})
  }
+ let windows
+ town.traverse(o=>{if(o.material?.uniforms?.cars)windows=o.material.uniforms})
+ const reflected=actors.filter(a=>a.main).slice(0,5)
+ if(windows)reflected.forEach(({body},i)=>{
+   windows.paints.value[i].setHex(body.userData.traffic.tone).convertLinearToSRGB()
+ })
  function restore(){district.add(...fleet)}
  function update(time){
   const extent=town.scale.x*39.981
@@ -79,6 +85,7 @@ export function streetMotion(renderer,town,district){
    lights.color.setRGB(.435+brake*.91,.016+.041*brake,.009+.014*brake)
    body.visible=Math.abs(x)<39.981+2.48*body.scale.x
   }
+  if(windows)reflected.forEach(({body},i)=>windows.cars.value[i].set(body.position.x,body.position.z,body.userData.traffic.variant==="van"?1.73:1.26))
  }
  return {restore,update}
 }
@@ -126,3 +133,36 @@ export function breeze(town){
  return t=>{seconds.value=t}
 }
 
+
+// A single instanced draw for leaves tumbling down from the two street zelkovas.
+// The short landing phase reduces the angle of attack before they settle.
+export function drift(front){
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute([
+   -.52,0,0, -.21,.043,-.19, .205,.04,-.174, .5,0,0,
+   .161,.062,.164,-.221,.073,.193,-.01,-.031,0],3))
+ geo.setIndex([0,1,6,1,2,6,2,3,6,3,4,6,4,5,6,5,0,6])
+ geo.computeVertexNormals()
+ const leaves=new T.InstancedMesh(geo,new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.88}),18)
+ leaves.name='Windfall';leaves.frustumCulled=false;front.add(leaves)
+ const colors=[0xc7cc48,0xf7c04b,0x95b637,0xcdd94b,0xf6d670]
+ for(let i=0;i<leaves.count;i++)leaves.setColorAt(i,new T.Color(colors[i%5]))
+ const pose=new T.Object3D()
+ return t=>{
+  for(let i=0;i<leaves.count;i++){
+   const side=i%2?1:-1,phase=i*7.43
+   const u=(t/(7.2+1.24*Math.cos(phase))+i*.328717)%1
+   const q=Math.min(1,u*1.42),free=1-smooth((q-.9)*10)
+   const gust=.53*Math.sin(phase+2.2*t)+.16*Math.sin(phase-.91*t)
+   const x=6.61*side+1.57*Math.cos(phase)+2.81*u+gust*free
+   const y=.086+(1-q)*(3.58+Math.cos(phase)*.49)+.118*free*Math.sin(phase+t*3.4)
+   const z=7.82+.78*Math.sin(phase)+1.315*u+Math.sin(phase+t*2.24)*.3*free
+   pose.position.set(x,y,z)
+   pose.rotation.set(free*(.73*Math.sin(phase+2.97*t)+.25),phase+2.11*q,free*.686*Math.sin(phase+t*2.7))
+   pose.scale.setScalar((.124+.029*Math.cos(phase))*smooth(u*8)*smooth((1-u)*7))
+   pose.updateMatrix()
+   leaves.setMatrixAt(i,pose.matrix)
+  }
+  leaves.instanceMatrix.needsUpdate=true
+ }
+}

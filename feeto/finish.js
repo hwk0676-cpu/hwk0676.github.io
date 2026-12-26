@@ -118,6 +118,12 @@ surface.onBeforeCompile=s=>{
         diffuseColor.rgb*=.975+.21*grit+.23*repair+.29*grain+rut*.042;
       }else{
         diffuseColor.rgb*=1.+grain*.022;
+        if(kind< -14.5){
+          vec2 uv=vLocal.xy-vec2(7.5312,2.9736);
+          float halo=exp(-2.*dot(uv,uv));
+          float haze=smoothstep(.05,.994,3.667-vLocal.y);
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.754,.412),.32*halo+.24*haze);
+        }
       }
     }else if(kind>1.5){
       float t=6.283185*(vWeave.y*41.+.64*sin(6.283185*vWeave.x*2.));
@@ -155,12 +161,12 @@ surface.onBeforeCompile=s=>{
    .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
      if(kind< -4.5&&kind> -5.5)roughnessFactor=.29;
      if(kind< -11.5&&kind> -12.5)roughnessFactor=.213;
-     if(kind< -13.5)roughnessFactor=.25;
+     if(kind< -13.5)roughnessFactor=kind< -14.5?.91:.25;
      if(kind> .5)roughnessFactor=.96;
      if(kind< -5.5&&kind> -6.5)roughnessFactor=.27;
      if(kind< -1.5&&kind> -2.5)roughnessFactor=.52+grain*.18;`)
    .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
-     if(kind< -4.5&&kind> -5.5)metalnessFactor=.65; if(kind< -13.5)metalnessFactor=.15;`)
+     if(kind< -4.5&&kind> -5.5)metalnessFactor=.65; if(kind< -13.5&&kind> -14.5)metalnessFactor=.15;`)
    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
      if(kind< -8.5&&kind> -9.5)totalEmissiveRadiance+=vec3(1.,.72,.32);
      if(kind< -4.5&&kind> -5.5)totalEmissiveRadiance+=vec3(.062,.033,.009);`)
@@ -194,7 +200,7 @@ export function mergeRoom(root,doors,dynamic){
      v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize().toArray(nor,k)
      const a=(m.userData.light?.[i]??255)/255
      const outside=m.userData.surface<=-9.5
-     const ao=m.material.color.getHex()===0x2b6150?.8:outside?.22+.78*Math.pow(a,1.15):Math.pow(a,1.52)
+     const ao=m.userData.surface===-15?.74+.26*a:m.material.color.getHex()===0x2b6150?.8:outside?.22+.78*Math.pow(a,1.15):Math.pow(a,1.52)
      rgb[k]=col.r*ao;rgb[k+1]=col.g*ao;rgb[k+2]=col.b*ao
      if(weave){fab[k]=weave.getX(i);fab[k+1]=weave.getY(i);fab[k+2]=weave.getZ(i)}
      else fab[k+2]=m.userData.surface||0
