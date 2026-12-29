@@ -11,9 +11,9 @@ export function still(canvas){
  scene.add(key,rim,new T.HemisphereLight(0xfff8f0,0xffd5d2,1.52))
  const pair=new T.Group();scene.add(pair)
  const lineup=[
-  [0xfff6e7,0xe21856,0xe9b655,33.6,0,-11.7,15.2,.913,-.071],
+  [0xfff6e7,0xf05635,0xe9b655,33.6,0,-11.7,15.2,.913,-.071],
   [0x26544b,0xa1c999,0x1b393a,43.5,1,.58,20.1,.847,.017],
-  [0xfff6e7,0xd72055,0x34645c,22.2,2,12.86,5.01,.914,.1]
+  [0xfff6e7,0xe96338,0x34645c,22.2,2,12.86,5.01,.914,.1]
  ]
  const socks=lineup.map(([base,accent,third,height,design,x,y,scale,tilt],i)=>{
   const pivot=new T.Group();pair.add(pivot)

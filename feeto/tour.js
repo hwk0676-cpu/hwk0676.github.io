@@ -19,6 +19,8 @@ export function details(button,i){
 const tour=$('tour'),nav=$('chapters'),stage=$('stage'),canvas=$('world')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const auto=$('auto')
+canvas.addEventListener('inspect',()=>{pause();cancelAnimationFrame(raf)})
+
 $('read-tour').addEventListener('click',pause)
 let current=0,pos=0,raf=0,timer=0,playing=false,scene,loading
 function pause(){
@@ -122,10 +124,10 @@ stage.onpointercancel=()=>{swipe=null}
 tour.onclose=()=>{pause();cancelAnimationFrame(raf);$('walk').append(canvas);window.dispatchEvent(new Event('tourreturn'))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 new ResizeObserver(()=>{
-  if(tour.open&&scene&&canvas.clientWidth&&canvas.clientHeight){scene.resize();render(pos)}
+  if(tour.open&&!$('closeup').open&&scene&&canvas.clientWidth&&canvas.clientHeight){scene.resize();render(pos)}
 }).observe(stage)
 async function setup(){
-  const [lib,light]=await Promise.all([import('./scene.js'),fetch('./assets/ambient.bin').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),document.fonts.ready])
+  const [lib,light]=await Promise.all([import('./scene.js'),fetch('./assets/ambient.bin').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),document.fonts.ready,$('brand-day').decode(),$('brand-night').decode()])
   return lib.createExperience(canvas,light?new Uint8Array(light):null)
 }
 export async function getScene(){

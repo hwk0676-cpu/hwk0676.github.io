@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js'
-const gold=0xe5ae62,brass=0xb88342,paper=0xffedcd,sea=0x164745,ink=0x143942,rose=0xd92c52
+const gold=0xe5ae62,brass=0xb88342,paper=0xffedcd,sea=0x164745,ink=0x143942,rose=0xf05635
 const months=['2022.11','2023.08','2024.04','2024.07','2024.08','2025.12','2026.09']
 const events=['연합회 설립','개발 협약','양말상회 개점','이름 확정','핏토 공개','장려상 수상','세계한상대회']
 
@@ -75,8 +75,8 @@ export function chronicle({frame,group,mesh,wood,bar,ball,plate,disk,ring,thread
   const x=(i-3)*1.423
   const pod=group(g,x,2.119,-1.818)
   pedestal(pod,0,0,0,.647,.111,[0xc66c48,0x578b82,0xe7a351,0xd96c52,0x578b82,0xb96746,0x569196][i])
-  plate(g,months[i],x,1.686,-.932,1.295,.389,{color:'#ffdea7'})
-  plate(g,events[i],x,1.348,-.932,1.302,.24,{color:'#fff9e7'})
+  plate(g,months[i],x,1.686,-.932,1.303,.411,{color:'#ffdea7'})
+  plate(g,events[i],x,1.348,-.932,1.345,.285,{color:'#fff9e7'})
   if(i<6)bar(g,x+.71,1.528,-.921,.012,.603,.024,brass,-5)
   disk(g,x,2.023,-.883,.059,.059,gold)
   strand.push([x,2.034,-.836])

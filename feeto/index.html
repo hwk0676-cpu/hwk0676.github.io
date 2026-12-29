@@ -10,21 +10,21 @@
   <meta property="og:description" content="도봉에서, 당신의 발끝까지. 핏토 양말과 만드는 사람들의 이야기.">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="./assets/feeto-knit.webp">
-  <link rel="icon" href="./assets/mark.svg">
+  <meta name="theme-color" content="#f05635">
+  <link rel="icon" type="image/png" href="./assets/loop-orange.png">
+  <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="./assets/loop-white.png">
+  <link rel="apple-touch-icon" href="./assets/loop-orange.png">
   <link rel="preload" href="./assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="./still.js">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./views.css">
   <link rel="stylesheet" href="./editorial.css">
+  <link rel="stylesheet" href="./focus.css">
   <script type="module" src="./app.js"></script>
   <script type="module" src="./journey.js"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="pair" viewBox="0 0 53 48">
-    <g fill="currentColor" stroke="none"><path d="M13 3q0-2 2-2h11q2 0 2 2v21q0 7-8 11L12 39Q6 42 3 36t4-10l6-3Z" transform="rotate(-9 15 23)"/><path d="M34 8q0-2 2-2h11q2 0 2 2v20q0 7-7 11l-8 5q-7 4-10-3t4-10l6-4Z" transform="rotate(9 36 24)"/></g>
-    <path d="m10 11 17-2m8 4 17 3" fill="none" stroke="var(--stripe,#fff)" stroke-width="2.6"/>
-  </symbol>
   <symbol id="bag" viewBox="0 0 24 24"><path d="m4 7.5-1 12A1.8 1.8 0 0 0 5 21h14a1.8 1.8 0 0 0 2-1.5l-1-12z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></symbol>
   <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.9 9 5v10.2l-9 5-9-5V6.9L12 2Zm0 10.2 9-5.2M12 12.1l-9-5.2M12 12.1v10"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2.6-2.4-6.4-2.7-10-2v15c3.5-.8 7.6-.3 10 2 2.4-2.3 6.5-2.8 10-2V4c-3.6-.7-7.4-.4-10 2v15"/></symbol>
@@ -37,7 +37,7 @@
 <a class="skip" href="#collection">카탈로그로 건너뛰기</a>
 <header id="header">
   <div class="frame headerbar">
-    <a class="wordmark" href="#top" aria-label="핏토 처음으로"><svg aria-hidden="true"><use href="#pair"/></svg>feeto</a>
+    <a class="wordmark" href="#top" aria-label="핏토 처음으로"><img id="brand-day" src="./assets/word-orange.png" width="1265" height="438" alt="핏토"><img id="brand-night" src="./assets/word-white.png" width="1265" height="438" alt="핏토"></a>
     <nav class="mainnav" aria-label="주 메뉴">
       <a href="#collection">양말 카탈로그</a><a href="#brand">브랜드 이야기</a><a href="#history">핏토 연혁</a><a href="#visit">매장 안내</a>
     </nav>
@@ -52,12 +52,12 @@
     <div id="viewport">
       <div id="walk" aria-hidden="true"><canvas id="world"></canvas></div>
       <div id="first">
-        <div id="art" role="img" aria-label="배색 중목, 초록 아가일 장목, 두 줄 발목 양말과 분홍색 실타래">
+        <div id="art" role="img" aria-label="배색 중목, 초록 아가일 장목, 두 줄 발목 양말과 주황색 실타래">
          <canvas id="still"></canvas>
         </div>
         <div class="lead">
           <div class="origin"><svg class="icon"><use href="#pin"/></svg> MADE IN DOBONG, SEOUL</div>
-          <h1 id="headline"><span lang="en">feeto</span></h1>
+          <h1 id="headline"><img src="./assets/word-orange.png" alt="핏토 FEETO" width="1265" height="438" fetchpriority="high"></h1>
           <p class="slogan">도봉에서, 당신의 발끝까지.</p>
           <p class="summary">짧은 덧신부터 포근한 장목까지.<br>도봉구 제조사 40곳이 함께 만든 핏토입니다.</p>
           <div class="actions">
@@ -135,12 +135,12 @@
   </section>
 </main>
 <footer><div class="frame footer">
-  <div><a class="wordmark" href="#top" aria-label="핏토 처음으로"><svg aria-hidden="true"><use href="#pair"/></svg>feeto</a><p>도봉구 양말상회 · 핏토 브랜드 카탈로그</p></div>
+  <div><a class="wordmark" href="#top" aria-label="핏토 처음으로"><img src="./assets/word-ink.png" width="1061" height="414" alt="핏토"></a><p>도봉구 양말상회 · 핏토 브랜드 카탈로그</p></div>
   <div class="footlinks"><a href="https://feeto.co.kr/" target="_blank" rel="noopener">핏토 공식몰</a><button data-dialog="sources">자료 출처와 이용 안내</button><a href="#top">맨 위로</a></div>
   <small>서울 도봉구 도봉로156길 17, 희망플랫폼 2층  ·  제품 사진 제공처는 핏토 공식몰입니다.</small>
 </div></footer>
 
-<dialog id="menu" aria-label="전체 메뉴"><div class="dialog-head"><a class="wordmark" href="#top" aria-label="핏토 처음으로"><svg aria-hidden="true"><use href="#pair"/></svg>feeto</a><button class="x" data-close aria-label="메뉴 닫기"></button></div><nav aria-label="모바일 메뉴"></nav></dialog>
+<dialog id="menu" aria-label="전체 메뉴"><div class="dialog-head"><a class="wordmark" href="#top" aria-label="핏토 처음으로"><img src="./assets/word-orange.png" width="1265" height="438" alt="핏토"></a><button class="x" data-close aria-label="메뉴 닫기"></button></div><nav aria-label="모바일 메뉴"></nav></dialog>
 <dialog id="product" aria-labelledby="product-title">
   <button class="x over" aria-label="상세 정보 닫기" data-close></button>
   <div id="product-body"></div>
@@ -186,7 +186,7 @@
 </dialog>
 <dialog id="tour" aria-labelledby="tour-title">
   <div class="tour-shell">
-    <div class="tour-top"><div><svg class="icon"><use href="#cube"/></svg><strong id="tour-title">3D 매장 투어</strong></div><button type="button" class="street-toggle" hidden data-street-motion="tour" aria-label="거리 움직임 일시 정지"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button><button data-close class="x" aria-label="투어 닫기"></button></div>
+    <div class="tour-top"><div><img src="./assets/loop-orange.png" alt="" width="29" height="29"><strong id="tour-title">3D 매장 투어</strong></div><button type="button" class="street-toggle" hidden data-street-motion="tour" aria-label="거리 움직임 일시 정지"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button><button data-close class="x" aria-label="투어 닫기"></button></div>
     <div class="stage" id="stage">
       
       <div id="loading" role="status">매장 준비 중…</div>
@@ -200,6 +200,24 @@
       <nav id="chapters" aria-label="3D 공간 선택"></nav>
     </div>
   </div>
+</dialog>
+<dialog id="closeup" aria-labelledby="focus-name" aria-describedby="focus-copy">
+  <div id="lens" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div id="subject" aria-hidden="true"><span id="pinpoint"></span></div>
+  <button id="focus-back" type="button" autofocus><svg class="icon" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>전시로 돌아가기</button>
+  <article id="note">
+    <div class="note-top"><img src="./assets/loop-orange.png" width="32" height="32" alt=""><span id="focus-kind"></span><span id="focus-count"></span></div>
+    <div id="note-body" aria-live="polite" aria-atomic="true">
+      <div id="focus-meta"></div><h2 id="focus-name"></h2><p id="focus-copy"></p>
+      <a target="_blank" rel="noopener" id="focus-link" hidden></a>
+    </div>
+    <div class="note-nav">
+      <button type="button" id="focus-prev" aria-label="이전 전시물"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>이전</button>
+      <span class="thread-meter"><i></i></span>
+      <button type="button" id="focus-next" aria-label="다음 전시물">다음<svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+  </article>
 </dialog>
 </body>
 </html>

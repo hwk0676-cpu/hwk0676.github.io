@@ -60,7 +60,7 @@ function present(settled){
 }
 function paint(now){
  raf=0
- if($('tour').open||$('live-window').contains($('world')))return
+ if($('closeup').open||$('tour').open||$('live-window').contains($('world')))return
  const dest=7*clamp((scrollY-root.offsetTop)/length)
  let dt=Math.min(62,Math.max(8,now-last));last=now
  if(Math.abs(dest-t)<.00055||reduced.matches||!model?.hardware||Math.abs(dest-t)>1.12)t=dest
@@ -72,7 +72,7 @@ function paint(now){
 function schedule(){if(!raf)raf=requestAnimationFrame(paint)}
 function measure(){
  length=Math.max(1,root.offsetHeight-innerHeight)
- if(!$('tour').open&&!$('live-window').contains($('world')))model?.resize()
+ if(!$('closeup').open&&!$('tour').open&&!$('live-window').contains($('world')))model?.resize()
  schedule()
 }
 new ResizeObserver(measure).observe(root)

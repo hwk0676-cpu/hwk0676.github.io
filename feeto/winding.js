@@ -59,10 +59,10 @@ function rope() {
 
 export function bundle(scene){
  const g=new T.Group();scene.add(g);g.position.set(18.8,-17.18,4.2)
- const core=new T.Mesh(new T.SphereGeometry(4.064,48,32),new T.MeshStandardMaterial({color:0x8d173a,roughness:1}))
+ const core=new T.Mesh(new T.SphereGeometry(4.064,48,32),new T.MeshStandardMaterial({color:0x9a2d15,roughness:1}))
  g.add(core)
  const skein=rope()
- const dyes=[0xec305d,0xf52864,0xff4973,0xe92258,0xf73770]
+ const dyes=[0xf1542c,0xf86235,0xff7545,0xdf431f,0xf55931]
  for(let i=0;i<11;i++){
   const spin=new T.Euler(.56+.42*Math.cos(i*2.3),.29+.577*Math.sin(3*i),i*2.42,'ZXY')
   const width=i<7?6:4
@@ -82,7 +82,7 @@ export function threadOnFloor(scene){
  const p=[[-26,-21.48,0],[-24,-21.96,1],[-22,-22.11,1],[-14,-20.9,2],[-10,-19.04,2],[-8,-19.35,2],[-8.78,-20.54,2],[-11.25,-21,2],[-12.7,-20,3],[-10,-18.97,3],[-5,-19.37,3],[2,-21.3,3],[8,-22,3],[14,-20.55,3],[18,-20.08,3]]
  const path=new T.CatmullRomCurve3(p.map(v=>new T.Vector3(...v)))
  const twine=rope()
- twine.strand(path,.151,0xe62056,480,false,10)
+ twine.strand(path,.151,0xf05635,480,false,10)
  scene.add(twine.result())
  for(let i=0;i<6;i++){
    const offset=.22+.023*i

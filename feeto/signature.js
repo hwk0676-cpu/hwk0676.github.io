@@ -1,27 +1,15 @@
 import * as T from './vendor/three.module.min.js'
-const ink=0x142f37,cream=0xffedcc,brass=0xe1b069,rose=0xd82950,jade=0x1d6c67
-// Letterpress: outlined forms with a chamfered edge and jersey stitches across each face.
-function letters(g,{finish,mesh,group}){
- const h=group(g,-4.298,2.752,-2.928)
- const path=(commands)=>{const p=new T.Shape();for(const [op,...xy] of commands)p[op](...xy);return p}
- const m='moveTo',l='lineTo',q='quadraticCurveTo',a='absarc'
- const f=path([[m,.14,0],[l,.14,.664],[l,.016,.664],[l,.016,.854],[l,.14,.854],[l,.14,.965],[q,.14,1.29,.578,1.209],[l,.578,1.032],[q,.363,1.065,.363,.94],[l,.363,.854],[l,.55,.854],[l,.55,.664],[l,.363,.664],[l,.363,0]])
- const t=path([[m,.151,.657],[l,.023,.657],[l,.023,.854],[l,.151,.854],[l,.151,1.102],[l,.381,1.102],[l,.381,.854],[l,.568,.854],[l,.568,.657],[l,.381,.657],[l,.381,.314],[q,.381,.152,.575,.19],[l,.575,.007],[q,.15,-.076,.15,.243]])
- const e=path([[m,.814,.36],[l,.227,.36],[q,.23,.154,.431,.154],[q,.566,.154,.607,.255],[l,.809,.235],[q,.737,-.018,.418,-.018],[q,.005,-.016,.005,.426],[q,.005,.877,.416,.877],[q,.837,.877,.814,.36]])
- e.holes.push(path([[m,.223,.517],[l,.604,.517],[q,.596,.702,.42,.702],[q,.256,.702,.223,.517]]))
- const o=path([[a,.438,.427,.442,0,Math.PI*2,false]])
- o.holes.push(path([[a,.438,.427,.213,0,Math.PI*2,true]]))
- for(const [s,x] of [[f,0],[e,.628],[e,1.546],[t,2.459],[o,3.157]]){
-  const geom=new T.ExtrudeGeometry(s,{depth:.142,bevelEnabled:true,bevelSegments:4,bevelThickness:.032,bevelSize:.02,curveSegments:24})
-  const p=geom.attributes.position,knit=[]
-  for(let i=0;i<p.count;i++)knit.push(p.getX(i)*36,p.getY(i)*44,1)
-  geom.setAttribute('fabric',new T.Float32BufferAttribute(knit,3))
-  finish(mesh(h,geom,brass,x+.017,-.041,0),-5)
-  finish(mesh(h,geom,cream,x,0,.095),-7)
- }
- h.scale.setScalar(1.053)
+const ink=0x142f37,cream=0xffedcc,brass=0xe1b069,rose=0xf05635,jade=0x1d6c67
+import outline from './relief.js'
+// Use the exact proportions of the supplied script in the illuminated sign.
+function letters(g,{finish,mesh}){
+ const [edge,hole]=outline.map(r=>r.map(([x,y])=>new T.Vector2(x*.00332,(438-y)*.00332)))
+ const shape=new T.Shape(edge)
+ shape.holes.push(new T.Path(hole))
+ const geo=new T.ExtrudeGeometry(shape,{depth:.121,bevelEnabled:true,bevelSegments:3,bevelThickness:.012,bevelSize:.004})
+ finish(mesh(g,geo,0xce6532,-4.292,2.659,-2.931),-5)
+ finish(mesh(g,geo,0xff6034,-4.292,2.675,-2.815),-16)
 }
-
 export function signature(kit){
  const {frame,wood,group,bar,disk,ring,ball,thread,sock,metal,cone,plate,animate}=kit
  const g=frame(10.07,ink)
@@ -47,7 +35,7 @@ export function signature(kit){
  for(let d of [-1,1])metal(g,cx+d*.088,4.735,-2.808,.057,.186,brass)
  metal(g,cx,4.782,-2.808,.028,.465,brass).rotation.z=Math.PI/2
  const sample=group(g,2.665,2.916,-2.1)
- sock(sample,0,-1.428,0,1.683,0xffefd4,rose,Math.PI+.486,{height:30,design:0,third:0x265a51})
+ sock(sample,0,-1.428,0,1.683,0xffefd4,0xf05635,Math.PI+.486,{height:30,design:0,third:0x265a51})
  animate(sample,'Heel and toe',t=>sample.rotation.y=Math.sin(t*.94)*.098)
  for(const [x,y,dx,dy,name,en] of [[1.934,1.872,-.904,.839,'발끝','TOE'],[2.657,2.788,.453,.587,'뒤꿈치','HEEL']]){
   const sign=Math.sign(dx)

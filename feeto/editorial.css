@@ -1,4 +1,4 @@
-:root{--accent:#da2057;--ink:#252522;--paper:#faf6ed;--side:5.3%;--header:clamp(74px,10svh,110px)}
+:root{--accent:#f05635;--ink:#252522;--paper:#faf6ed;--side:5.3%;--header:clamp(74px,10svh,110px)}
 body{background:var(--paper)}
 html{scrollbar-width:thin;scrollbar-color:#b39d87 #f6eee1}
 #header{margin-bottom:calc(-1 * var(--header))}
@@ -33,13 +33,13 @@ html{scrollbar-width:thin;scrollbar-color:#b39d87 #f6eee1}
 .origin{display:flex;align-items:center;gap:7px;font-weight:750;font-size:clamp(.81rem,.97vw,1.03rem);letter-spacing:.115em;color:#4c4239}
 .origin .icon{color:var(--accent);width:1.3em;height:1.3em;stroke-width:2.3}
 #headline{font-family:Pretendard,Arial,sans-serif;font-size:clamp(8rem,min(15.55vw,25svh),18.9rem);font-weight:895;letter-spacing:-.064em;line-height:.96;position:relative;margin:-.03em 0 .134em -.032em;width:max-content;color:#252522}
-#headline span{display:block;transform:scaleX(.99);transform-origin:left}
+
 
 .slogan{font-size:clamp(1.5rem,min(2.42vw,4.55svh),3.16rem);font-weight:805;line-height:1.28;letter-spacing:-.054em}
 .summary{margin:clamp(14px,2.15svh,28px) 0 clamp(24px,3.8svh,42px);color:#5d554e;font-size:clamp(1rem,1.24vw,1.38rem);font-weight:510;letter-spacing:-.023em;line-height:1.59}
 .lead .actions{display:flex;gap:clamp(22px,2vw,38px)}
 .lead .primary{box-shadow:none;background:var(--accent);font-weight:680;min-height:clamp(52px,6.45svh,68px);font-size:clamp(1rem,1.17vw,1.27rem);padding-inline:clamp(25px,2.25vw,42px)}
-.lead .primary:hover{background:#bd1549;transform:translateY(-2px)}
+.lead .primary:hover{background:#b0381d;transform:translateY(-2px)}
 .catalog-link{font-weight:690;position:relative;line-height:2;border-bottom:1.3px solid;font-size:clamp(1rem,1.12vw,1.18rem)}
 .catalog-link:hover{color:var(--accent)}
 #footbar{position:absolute;bottom:3.67%;left:var(--side);right:var(--side);display:flex;align-items:center;gap:1.75vw;height:42px}
@@ -160,7 +160,7 @@ html{scrollbar-width:thin;scrollbar-color:#b39d87 #f6eee1}
 .showroom.atlas #wide{border-color:#38322555}
 .showroom.atlas #markers:after{background:var(--accent)}
 .atlas #walk:after{background:none}
-.showroom.atlas #part{color:#a91543}
+.showroom.atlas #part{color:#b0381d}
 .showroom.atlas #caption{max-width:26%;bottom:7%}
 #header.in-world .shop:hover{background:#241d1b;color:#fff}
 #markers{gap:0}

@@ -40,8 +40,8 @@ export function registry({frame,wood,bar,group,plate,metal,disk,ball,thread,cone
   const col=i%4,row=Math.floor(i/4),x=(col-1.5)*1.688,y=3.911-.523*row
   const c=skeins[Math.floor(i/2.4)]
   wood(rack,x+.151,y,.064,1.254,.427,.148,0xffebc9)
-  plate(rack,name,x+.151,y+.067,.149,1.172,.251,{color:'#1a403e',street:true})
-  plate(rack,techniques[i],x+.151,y-.107,.15,.961,.127,{color:'#79442d',street:true})
+  plate(rack,name,x+.151,y+.067,.149,1.184,.278,{color:'#1a403e',street:true})
+  plate(rack,techniques[i],x+.151,y-.115,.15,.994,.157,{color:'#79442d',street:true})
   cone(rack,x-.599,y-.041,.228,c,.919)
  })
  wood(g,0,.55,-2.281,10.35,.922,1.478,0x245448)

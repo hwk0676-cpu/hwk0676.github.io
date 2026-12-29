@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.min.js'
 export function retail({store,box,slat,plant,group,thread,beam,plate,drum,folded,flower}){
- const cream=0xfcf0dc,berry=0xd92056,teal=0x204c43,oak=0xc38e63,gold=0xc49059
+ const cream=0xfcf0dc,berry=0xf05635,teal=0x204c43,oak=0xc38e63,gold=0xc49059
  function parcel(g,x,y,z,angle,c){
   const p=group(g,x,y,z);p.rotation.y=angle
   box(p,0,.106,0,.768,.213,.51,c,-3)

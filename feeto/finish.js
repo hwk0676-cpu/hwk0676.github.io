@@ -25,13 +25,13 @@ export function lightRig(renderer,world,camera){
  }
  const hdr=new T.DataTexture(buf,W,H);hdr.mapping=T.EquirectangularReflectionMapping
  hdr.colorSpace=T.SRGBColorSpace;hdr.needsUpdate=true;world.environment=hdr;world.environmentIntensity=.415
- return t=>{
+ return (t,scene=world,view=camera)=>{
    const interior=smooth((t-.37)/.43)*(1-smooth((t-4.72)/.28))
    key.intensity=2.57-.94*interior
    dome.intensity=1.48-.145*interior
    rim.intensity=.8+.245*interior
    fog.density=.0094*(1-smooth((t-5.26)/.34))
-   renderer.render(world,camera)
+   renderer.render(scene,view)
  }
 }
 const noiseTex=(()=>{
@@ -118,7 +118,7 @@ surface.onBeforeCompile=s=>{
         diffuseColor.rgb*=.975+.21*grit+.23*repair+.29*grain+rut*.042;
       }else{
         diffuseColor.rgb*=1.+grain*.022;
-        if(kind< -14.5){
+        if(kind< -14.5&&kind> -15.5){
           vec2 uv=vLocal.xy-vec2(7.5312,2.9736);
           float halo=exp(-2.*dot(uv,uv));
           float haze=smoothstep(.05,.994,3.667-vLocal.y);
@@ -168,6 +168,7 @@ surface.onBeforeCompile=s=>{
    .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
      if(kind< -4.5&&kind> -5.5)metalnessFactor=.65; if(kind< -13.5&&kind> -14.5)metalnessFactor=.15;`)
    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+     if(kind< -15.5)totalEmissiveRadiance+=vec3(.49,.044,.018);
      if(kind< -8.5&&kind> -9.5)totalEmissiveRadiance+=vec3(1.,.72,.32);
      if(kind< -4.5&&kind> -5.5)totalEmissiveRadiance+=vec3(.062,.033,.009);`)
    .replace('#include <dithering_fragment>','#include <dithering_fragment>\n gl_FragColor.rgb += (fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5)*.012;')

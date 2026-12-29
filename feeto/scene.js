@@ -1,3 +1,4 @@
+import {inspector} from './focus.js'
 import {streetMotion,breeze,drift} from './air.js'
 import {shadowKit} from './shadows.js'
 import {galleryKit} from './gallery.js'
@@ -10,7 +11,7 @@ import {form} from './sock.js'
 
 import * as T from './vendor/three.module.min.js';
 import {RoundedBoxGeometry} from './vendor/RoundedBoxGeometry.js';
-const P={pink:0xdc195e,lime:0xb1ce39,cream:0xfff5df,brick:0xe18c65,brick2:0xc9764f,ink:0x5a4236,glass:0x638d85,white:0xfff9ee,floor:0xe9cfb8,leaf:0xa9ba45};
+const P={pink:0xf05635,lime:0xb1ce39,cream:0xfff5df,brick:0xe18c65,brick2:0xc9764f,ink:0x5a4236,glass:0x638d85,white:0xfff9ee,floor:0xe9cfb8,leaf:0xa9ba45};
 const sockColors=[0xbb384c,0x8c6fc6,0xfff7de,0xe4c398,0xf6d465,0xefa838,0xa7dbce,0xb3c9e4,0xcbb5e4,0xedb2bf,0xe85367,0x565354,0xc8b59f,0x8abdb5];
 const boxGeo=new RoundedBoxGeometry(1,1,1,1,.045),sphereGeo=new T.SphereGeometry(1,14,10),cylGeo=new T.CylinderGeometry(1,1,1,16),mats=new Map();
 function mat(c){if(!mats.has(c))mats.set(c,new T.MeshStandardMaterial({color:c,roughness:.78,metalness:0}));return mats.get(c)}
@@ -63,7 +64,21 @@ function textTexture(text,opts,ratio){
  tex.anisotropy=8
  return tex
 }
+const signatures=new Map()
 function plate(g,text,x,y,z,w,h,opts={}){
+ if(opts.wordmark && document.getElementById){
+  const variant=opts.color.startsWith('#f')?'brand-night':'brand-day'
+  if(!signatures.has(variant)){
+   const tex=new T.Texture(document.getElementById(variant))
+   tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;tex.needsUpdate=true
+   signatures.set(variant,tex)
+  }
+  w=Math.min(w,h*1265/438);h=w*438/1265
+  const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({
+   map:signatures.get(variant),transparent:true,depthWrite:false,side:T.FrontSide,toneMapped:false
+  }))
+  m.position.set(x,y,z);g.add(m);return m
+ }
  const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({
   map:textTexture(text,opts,w/h),transparent:true,depthWrite:false,side:T.FrontSide
  }))
@@ -310,6 +325,10 @@ if(gl){
  const dialogs=new MutationObserver(schedule)
  for(const d of document.querySelectorAll('dialog'))dialogs.observe(d,{attributes:true,attributeFilter:['open']})
 }
+const inspect=document.getElementById?.('closeup')&&inspector({
+ canvas,cam,archive,makers,gl,move,draw:(t,c)=>draw(t,world,c,false),
+ returnTo(t){resize();move(t);if(canvas.parentElement.id==='walk')window.dispatchEvent(new Event('tourreturn'))}
+})
 const viewpoints=[
  [[10.2,6.804,25.64],[.25,4.24,5.36],41.4],
  [[12.43,3.345,19.556],[6.61,1.014,10.982],39.55],
@@ -375,6 +394,7 @@ function move(t){
  db.position.y=.52*ease((t-6.39)/.55);pin.visible=t>6.39;pin.position.y=db.position.y+.27;pin.scale.setScalar(ease((t-6.39)/.32));
  if(gl){lastMove=performance.now();sample(lastMove);schedule()}
  draw(t,world,cam,false)
+ inspect?.(t)
 }
 return {world,cam,gl,move,resize,streetView,hardware:!!gl}
 }

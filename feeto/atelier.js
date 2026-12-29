@@ -5,7 +5,7 @@ import * as T from './vendor/three.module.min.js'
 import {buildStreet} from './street.js'
 
 export function makeAtelier({front,store,b,mesh,sock,plate,thread,yarn,gl}){
-  const ink=0x193c3b,gold=0xc58542,cream=0xfff1d9,cherry=0xd7205d,leaf=0xb5ce37
+  const ink=0x193c3b,gold=0xc58542,cream=0xfff1d9,cherry=0xf05635,leaf=0xb5ce37
   const palette=[0xa74a51,0xdb7883,0xeaa79e,0xf2d3b8,0xdb9869,0xedd18b,0xfff2e0,0xbdc377,0x849e7a,0x88b5a9,0x96b4c9,0x4d5c70,0x81789b,0xba9a94]
   let seed=14795
   const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
@@ -142,7 +142,7 @@ export function makeAtelier({front,store,b,mesh,sock,plate,thread,yarn,gl}){
         const loop=thread(wall,[[x-.141,y,.212],[x-.133,y+.078,.252],[x-.04,y+.261,.269],[x-.071,y+.387,.194],[x,y+.444,.183],[x+.071,y+.387,.194],[x+.04,y+.261,.269],[x+.133,y+.078,.252],[x+.141,y,.212]],.038,c)
         skin(loop,-7)
       }
-      for(let j=-2;j<=2;j++)spool(wall,.281*j,.946,.331,.353,.11,[0xcd1a50,0xe57152,0xf7ba65,0x8bb99c,0x6f96ac][j+2])
+      for(let j=-2;j<=2;j++)spool(wall,.281*j,.946,.331,.353,.11,[0xed592d,0xe57152,0xf7ba65,0x8bb99c,0x6f96ac][j+2])
     }else{
       for(let k=0;k<2;k++){
         const y=2.314+k*1.364
@@ -170,7 +170,7 @@ export function makeAtelier({front,store,b,mesh,sock,plate,thread,yarn,gl}){
   rim(island,0,1.222,0,2.365,.028,cream,-3,96)
   for(let s of [-1,1])for(let d of [-1,1])bead(store,s*.747,.685+d*.155,1.421,.021,.021,.016,gold,-5)
   const plaque=box(store,0,.685,1.38,1.65,.462,.048,0x1e554c)
-  plate(store,'FEETO  ·  DOBONG',0,.683,1.412,1.42,.211,{color:'#ffdda8'})
+  plate(store,'feeto',0,.688,1.412,1.04,.383,{wordmark:true,color:'#fff5d9'})
   // Four cuts, selected for their different rises, cuffs and fabrics.
   for(let i of [-1,1]){
     const x=i*.824, high=i<0?.16:0
