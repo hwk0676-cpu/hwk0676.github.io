@@ -141,6 +141,7 @@
 }
 @media(max-aspect-ratio:1/1){
  #viewport>.compare{top:min(59%,calc(37% + 51vw))}
+ #closeup.rebrand{--sheet:min(59dvh,clamp(379px,49dvh,470px))}
  #closeup.rebrand #note-body{margin:9px -3px}
  #closeup.rebrand #focus-copy{font-size:1rem}
 }
@@ -148,6 +149,14 @@
  #chapters{gap:2px}
  #chapters button{font-size:.77rem}
  .compare{font-size:.86rem;gap:7px}
+}
+@media(max-aspect-ratio:1/1) and (max-height:675px){
+ #closeup.rebrand{--sheet:min(62dvh,379px)}
+ #closeup.rebrand #note{padding:13px 5% max(6px,env(safe-area-inset-bottom))}
+ #closeup.rebrand #focus-meta{display:none}
+ #closeup.rebrand #focus-name{margin:0 0 6px}
+ #closeup.rebrand #focus-copy{line-height:1.45}
+ #closeup.rebrand #note-body{margin:7px -3px}
 }
 @media(max-height:590px) and (orientation:landscape){
  #viewport>.compare{left:auto;right:3%;translate:0 0;top:auto;bottom:19%;width:45vw}

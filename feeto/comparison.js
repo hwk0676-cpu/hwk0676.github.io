@@ -6,7 +6,7 @@ export const onTrack=index=>index<=2?index:index>=4?index-1:2+(index-2)/2
 export const chapterTime=t=>t<=2?t:t>=3?t+1:2+(t-2)*2
 const clamp=v=>Math.max(0,Math.min(1,v))
 export const reveal=t=>clamp((t-reelStart)/(reelEnd-reelStart))
-export const stopText='2024년의 남색 로고에서 주황색 필기체로 바뀌었습니다. 라벨을 좌우로 밀어 두 개의 e가 한 올의 실처럼 이어지는 모습을 살펴보세요.'
+export const stopText='포장과 매장, 온라인 어디서든 핏토를 한눈에 알아볼 수 있도록 로고를 새로 그렸습니다. 실처럼 이어진 글자는 도봉 제조사들의 협력을, 주황색은 따뜻함과 활력을 상징합니다.'
 export function compareControls(host,change){
  const panel=document.createElement('div')
  panel.className='compare';panel.hidden=true
@@ -16,6 +16,7 @@ export function compareControls(host,change){
  const surface=lens?document.getElementById('lens'):host
  const grip=document.createElement('div')
  grip.className='reel-grip'
+ grip.title='라벨을 좌우로 밀어 두 로고를 비교해 보세요'
  grip.setAttribute('aria-hidden','true')
  grip.hidden=true
  surface.append(grip)

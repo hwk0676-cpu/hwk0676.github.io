@@ -5,7 +5,8 @@ import {parks,mountains} from './landscape.js'
 import {jersey} from './fibre.js'
 import * as T from './vendor/three.module.min.js'
 import districts from './districts.js'
-const green=0x639067,cream=0xffedce,berry=0xe5205c
+const green=0x639067,cream=0xffedce
+const dobongTeal=0x135953,pinOrange=0xf05635
 export function neighborhood({g,mesh,b,cyl,plate}){
  const panel=new T.BoxGeometry()
  const slab=(group,x,y,z,w,h,d,c)=>mesh(group,panel,c,x,y,z,w,h,d)
@@ -196,12 +197,13 @@ export function seoul({map,mesh,plate,thread,gl}){
  const pear=[0x88aa98,0xa6c2ad,0xbdc6a2,0xb8cdb9,0x9fc3b6]
  districts.forEach(([name,pts],i)=>{
   const shape=new T.Shape(pts.map(p=>new T.Vector2(...p))),hot=name==='도봉구'
-  const m=mesh(map,new T.ExtrudeGeometry(shape,{depth:.238,bevelEnabled:true,bevelThickness:.014,bevelSize:.008,bevelSegments:2}),hot?berry:pear[i%5],0,0,0)
+  const fabric=hot?dobongTeal:pear[i%5]
+  const m=mesh(map,new T.ExtrudeGeometry(shape,{depth:.238,bevelEnabled:true,bevelThickness:.014,bevelSize:.008,bevelSegments:2}),fabric,0,0,0)
   m.rotation.x=-Math.PI/2;m.name=name
   if(gl){
    const uv=m.geometry.attributes.uv
    for(let j=0;j<uv.count;j++)uv.setXY(j,uv.getX(j)*5.42,uv.getY(j)*5.42)
-   m.material=new T.MeshStandardMaterial({color:hot?0xdf144e:pear[i%5],...jersey(),normalScale:new T.Vector2(.619,.619),roughness:1})
+   m.material=new T.MeshStandardMaterial({color:fabric,...jersey(),normalScale:new T.Vector2(.619,.619),roughness:1})
   }
   if(hot){
    db=m
@@ -223,16 +225,14 @@ export function seoul({map,mesh,plate,thread,gl}){
  drop.moveTo(0,0);drop.bezierCurveTo(-.04,.088,-.299,.233,-.299,.465)
  drop.bezierCurveTo(-.299,.854,.299,.854,.299,.465);drop.bezierCurveTo(.299,.233,.04,.088,0,0)
  const hole=new T.Path();hole.absarc(0,.463,.15,0,Math.PI*2,true);drop.holes.push(hole)
- mesh(face,new T.ExtrudeGeometry(drop,{depth:.081,bevelSegments:4,bevelSize:.018,bevelThickness:.014}),0xfff9e5,0,0,.027)
+ const marker=mesh(face,new T.ExtrudeGeometry(drop,{depth:.081,bevelSegments:4,bevelSize:.018,bevelThickness:.014,curveSegments:40}),pinOrange,0,0,.027)
+ const center=mesh(face,new T.CylinderGeometry(.156,.156,.048,64),0xfff7e8,0,.463,.08)
+ center.rotation.x=Math.PI/2
  if(gl){
-  const medallion=mesh(face,new T.CylinderGeometry(.156,.156,.063,48),0x235744,0,.463,.09)
-  medallion.rotation.x=Math.PI/2
-  for(let j=0;j<6;j++){
-   const a=j*Math.PI/3
-   mesh(face,new T.SphereGeometry(1,12,9),0xfff1d7,Math.cos(a)*.067,.463+Math.sin(a)*.067,.122,.061,.038,.019).rotation.z=a
-  }
-  mesh(face,new T.SphereGeometry(.039,14,11),0xffbe4a,0,.463,.142)
-  const shadow=new T.Mesh(new T.ShapeGeometry(drop),new T.MeshBasicMaterial({transparent:true,opacity:.24,depthWrite:false,color:0x5e042a}))
+  // Keep the flat face in brand orange and let the light catch the bevel.
+  marker.material=[new T.MeshBasicMaterial({color:pinOrange,toneMapped:false,fog:false}),
+   new T.MeshStandardMaterial({color:0xd94820,roughness:.55})]
+  const shadow=new T.Mesh(new T.ShapeGeometry(drop),new T.MeshBasicMaterial({transparent:true,opacity:.29,depthWrite:false,color:0x092e2b}))
   shadow.rotation.x=-Math.PI/2;shadow.position.set(.047,-.013,.037);pin.add(shadow)
  }
  const label=plate(pin,'도봉구',-.011,.049,.349,.847,.279,{color:'#fff9ee'})
