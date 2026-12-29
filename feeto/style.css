@@ -57,7 +57,6 @@ h1 em svg{width:99%;height:.24em;position:absolute;top:95%;left:-.04em}
 .actions{gap:13px}
 .btn{min-height:clamp(54px,4.2vw,66px);font-size:clamp(1rem,1.22vw,1.175rem);letter-spacing:-.028em;padding:12px clamp(23px,2.12vw,35px);width:max-content}
 .primary{background:var(--accent);color:white;box-shadow:0 6px 18px #b0381d20}
-.primary:hover{background:#b0381d;box-shadow:0 8px 23px #b0381d2e}
 .outline{border:1.4px solid #392e36;background:#ffffff18}
 .outline:hover,.more:hover{background:#fff9}
 .composition{position:absolute;width:var(--art);aspect-ratio:1;right:-.6%;top:calc(50% - var(--art)/2 - 19px);pointer-events:none}

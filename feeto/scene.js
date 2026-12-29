@@ -67,13 +67,15 @@ function textTexture(text,opts,ratio){
 const signatures=new Map()
 function plate(g,text,x,y,z,w,h,opts={}){
  if(opts.wordmark && document.getElementById){
-  const variant=opts.color.startsWith('#f')?'brand-night':'brand-day'
+  const variant=opts.wordmark==='2024'?'brand-2024':opts.color.startsWith('#f')?'brand-night':'brand-day'
   if(!signatures.has(variant)){
    const tex=new T.Texture(document.getElementById(variant))
    tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;tex.needsUpdate=true
    signatures.set(variant,tex)
   }
-  w=Math.min(w,h*1265/438);h=w*438/1265
+  const {naturalWidth,naturalHeight}=signatures.get(variant).image
+  const ratio=naturalWidth/naturalHeight
+  w=Math.min(w,h*ratio);h=w/ratio
   const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({
    map:signatures.get(variant),transparent:true,depthWrite:false,side:T.FrontSide,toneMapped:false
   }))

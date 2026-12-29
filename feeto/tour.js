@@ -127,7 +127,7 @@ new ResizeObserver(()=>{
   if(tour.open&&!$('closeup').open&&scene&&canvas.clientWidth&&canvas.clientHeight){scene.resize();render(pos)}
 }).observe(stage)
 async function setup(){
-  const [lib,light]=await Promise.all([import('./scene.js'),fetch('./assets/ambient.bin').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),document.fonts.ready,$('brand-day').decode(),$('brand-night').decode()])
+  const [lib,light]=await Promise.all([import('./scene.js'),fetch('./assets/ambient.bin').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),document.fonts.ready,$('brand-day').decode(),$('brand-night').decode(),$('brand-2024').decode()])
   return lib.createExperience(canvas,light?new Uint8Array(light):null)
 }
 export async function getScene(){

@@ -38,8 +38,10 @@ html{scrollbar-width:thin;scrollbar-color:#b39d87 #f6eee1}
 .slogan{font-size:clamp(1.5rem,min(2.42vw,4.55svh),3.16rem);font-weight:805;line-height:1.28;letter-spacing:-.054em}
 .summary{margin:clamp(14px,2.15svh,28px) 0 clamp(24px,3.8svh,42px);color:#5d554e;font-size:clamp(1rem,1.24vw,1.38rem);font-weight:510;letter-spacing:-.023em;line-height:1.59}
 .lead .actions{display:flex;gap:clamp(22px,2vw,38px)}
-.lead .primary{box-shadow:none;background:var(--accent);font-weight:680;min-height:clamp(52px,6.45svh,68px);font-size:clamp(1rem,1.17vw,1.27rem);padding-inline:clamp(25px,2.25vw,42px)}
-.lead .primary:hover{background:#b0381d;transform:translateY(-2px)}
+.lead .primary{box-shadow:none;background:var(--brand);font-weight:720;min-height:clamp(52px,6.45svh,68px);font-size:clamp(1.18rem,1.17vw,1.27rem);padding-inline:clamp(25px,2.25vw,42px)}
+@media (hover:hover){
+ .lead .primary:hover{background:#d46951;background:color-mix(in srgb,var(--brand) 70%,#939393);transform:translateY(-2px)}
+}
 .catalog-link{font-weight:690;position:relative;line-height:2;border-bottom:1.3px solid;font-size:clamp(1rem,1.12vw,1.18rem)}
 .catalog-link:hover{color:var(--accent)}
 #footbar{position:absolute;bottom:3.67%;left:var(--side);right:var(--side);display:flex;align-items:center;gap:1.75vw;height:42px}

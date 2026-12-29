@@ -6,7 +6,6 @@
 #headline{margin:.107em 0 .165em}
 #headline img{width:2.2em;height:auto}
 .label,.tour-actions .auto,#identity .details-row button[aria-pressed=true],.timeline details[open] time,#chapters button[aria-current]{color:var(--rust)}
-.lead .primary{background:#c53e1a}
 #chronology li{grid-template-columns:6.2em 1fr}
 #chronology time{font-variant-numeric:tabular-nums}
 #chronology p{font-size:1.04rem}

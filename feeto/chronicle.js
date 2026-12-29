@@ -117,15 +117,17 @@ export function chronicle({frame,group,mesh,wood,bar,ball,plate,disk,ring,thread
  ring(page,.174,-.227,.16,.091,.011,gold)
  metal(page,.374,.117,.157,.032,.874,ink).rotation.z=-.389
  house(-1.426,2.229,-1.859,.835,1.205,0xe48f67,true).rotation.y=-.357
+ // The July selection and the August unveiling both predate the script wordmark.
+ const stock=0xfff5dc,navy=0x112547
  const tag=group(g,0,2.748,-1.824);tag.rotation.z=-.211
- wood(tag,0,0,0,.768,.946,.13,rose);ring(tag,0,.351,.07,.061,.016,gold)
+ wood(tag,0,0,0,.768,.946,.13,stock);ring(tag,0,.351,.07,.061,.016,gold)
  thread(tag,[[0,.338,.086],[-.11,.627,.019],[.112,.705,-.031],[0,.343,-.07]],.017,brass)
- plate(tag,'핏토',0,.005,.076,.627,.365,{color:'#fff1d9'})
- plate(tag,'feeto',0,-.224,.077,.461,.188,{wordmark:true,color:'#fff1d9'})
+ plate(tag,'핏토',0,-.245,.076,.47,.214,{color:'#112547'})
+ plate(tag,'Feeto',0,.05,.077,.837,.337,{wordmark:'2024',color:'#112547'})
  const bag=group(g,1.31,2.564,-1.872)
- wood(bag,0,0,0,.74,.655,.367,sea)
- thread(bag,[[-.18,.25,.193],[-.157,.564,.184],[0,.637,.173],[.163,.55,.162],[.18,.25,.193]],.023,gold)
- plate(bag,'feeto',0,.01,.2,.633,.241,{color:'#ffeccd',wordmark:true})
+ wood(bag,0,0,0,.74,.655,.367,stock)
+ thread(bag,[[-.18,.25,.193],[-.157,.564,.184],[0,.637,.173],[.163,.55,.162],[.18,.25,.193]],.023,navy)
+ plate(bag,'Feeto',-.04,-.01,.2,.746,.3,{color:'#112547',wordmark:'2024'})
  sock(g,1.81,2.235,-1.669,.483,paper,rose,3.88,{height:39,design:0,lod:true})
  const trophy=group(g,2.846,2.23,-1.821)
  wood(trophy,0,.104,0,.654,.208,.539,ink)

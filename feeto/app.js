@@ -43,6 +43,10 @@ const sources = [
     "https://sssc.or.kr/bbs/board.php?bo_table=news&wr_id=34"
   ],
   [
+    "2024년 공동브랜드 이름과 로고 선정",
+    "https://www.asiatoday.co.kr/kn/view.php?key=20240826010013763"
+  ],
+  [
     "브랜드 공개 보도",
     "https://www.khan.co.kr/article/202408260940001"
   ],
