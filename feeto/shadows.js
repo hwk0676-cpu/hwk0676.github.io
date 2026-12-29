@@ -1,3 +1,4 @@
+import {milestoneX} from './events.js'
 import * as T from './vendor/three.module.min.js'
 // Soft penumbrae under small display pieces supplement the vertex lighting on large flat surfaces.
 export function shadowKit({store,front,logo,makers,map,archive}){
@@ -29,9 +30,9 @@ export function shadowKit({store,front,logo,makers,map,archive}){
   }
   shadow(makers,s*4.476,.096,-.595,2.85,2.26,.51)
  }
- for(let i=-3;i<=3;i++){
-   shadow(archive,i*1.423,2.12,-1.818,2.01,1.901,.42)
-   shadow(archive,i*1.423,2.232,-1.818,1.186,1.03,.37)
+ for(let i=0;i<8;i++){
+   shadow(archive,milestoneX(i),2.12,-1.818,1.89,1.785,.42)
+   shadow(archive,milestoneX(i),2.232,-1.818,1.186,1.03,.37)
  }
  shadow(logo,1.965,1.012,-1.18,2.241,1.375,.339)
  shadow(store,.17,.073,.11,8.4,4.95,.23)

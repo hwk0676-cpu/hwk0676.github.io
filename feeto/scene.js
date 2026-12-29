@@ -1,3 +1,4 @@
+import {reveal} from './comparison.js'
 import {inspector} from './focus.js'
 import {streetMotion,breeze,drift} from './air.js'
 import {shadowKit} from './shadows.js'
@@ -363,11 +364,23 @@ function move(t){
  last=t
 
  positionCamera(cam,canvas,t,doors)
+ const close=ease((t-2.02)/.252)*ease((2.98-t)/.252)
+ archive.userData.windLabel?.(t<2.272?1-close:reveal(t))
+ if(inspect){
+  const stage=canvas.parentElement?.id==='stage'
+  const host=stage?canvas.parentElement:document.getElementById('viewport')
+  host.classList.toggle('at-label',close>0)
+  if(close){
+   const unit=canvas.clientHeight/Math.max(stage?1.5:1.75,1.39/cam.aspect)
+   host.style.setProperty('--loom-unit',unit+'px')
+   host.style.setProperty('--loom-focus',close*close)
+  }else if(host.style.getPropertyValue('--loom-focus'))host.style.removeProperty('--loom-focus')
+ }
  // Reserve the lower part of the viewport for captions without moving the dolly.
  const display=ease((t-1.75)/.25)*(1-ease((t-4.04)/.26))
  if(display&&canvas.parentElement?.id==='walk'){
    const rise=display*(.048+.026*(1-ease(Math.abs(t-2)/.27))+.038*(1-ease((cam.aspect-.59)/.64)))
-   cam.projectionMatrix.elements[9]-=2*rise
+   cam.projectionMatrix.elements[9]-=2*(rise*(1-close)+close*(cam.aspect<.91?.133:.145))
    cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
  }
  // Make room for the traffic at the bottom of a wide tour viewport.
@@ -376,6 +389,10 @@ function move(t){
   cam.rotation.x-=.067*amount
   cam.fov+=6.3*amount
   cam.updateProjectionMatrix()
+  if(close){
+   cam.projectionMatrix.elements[9]-=.149*close
+   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
+  }
  }
  if(preview>=0){
   const [eye,aim,fov]=viewpoints[preview]

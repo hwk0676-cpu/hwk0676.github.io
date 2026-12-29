@@ -1,3 +1,4 @@
+import {compareControls} from './comparison.js'
 import * as T from './vendor/three.module.min.js'
 import {history,makers} from './exhibits.js'
 
@@ -19,6 +20,11 @@ export function inspector({canvas,cam,archive,makers:wall,gl,move,draw,returnTo}
  let listEntry=null
  const camera=cam.clone()
  const heading=$('focus-name')
+ const updateCompare=compareControls($('note-body'),value=>{
+  archive.userData.windLabel?.(value)
+  updateCompare(value)
+  if(!closing)render(pose)
+ })
  const point=([x,y,z])=>xyz.set(x,y,z).applyMatrix4(room.matrixWorld).project(cam)
  const targetCamera=()=>({
    p:cam.position.clone(),q:cam.quaternion.clone(),f:cam.fov,near:cam.near,
@@ -57,7 +63,7 @@ export function inspector({canvas,cam,archive,makers:wall,gl,move,draw,returnTo}
   if(dialog.open)return
   time=t
   const host=canvas.parentElement,stage=host===$('stage'),walk=host===$('walk')
-  const id=t>=1.63&&t<2.48?2:t>3.56&&t<4.29?4:0
+  const id=t>=1.63&&t<2.206?2:t>3.56&&t<4.29?4:0
   if(!id||(!stage&&!walk)){targets.hidden=true;return}
   if(id!==chapter)mount(id)
   const parent=stage?host:$('viewport')
@@ -93,6 +99,9 @@ export function inspector({canvas,cam,archive,makers:wall,gl,move,draw,returnTo}
  function copy(){
   const item=items[current],event=item.kind==='event',wheel=item.kind==='wheel'
   dialog.dataset.kind=item.kind
+  dialog.classList.toggle('rebrand',!!item.rebrand)
+  updateCompare(item.rebrand ? .5 : null)
+  archive.userData.windLabel?.(item.rebrand ? .5 : 1)
   $('focus-kind').textContent=event?'핏토가 걸어온 길':wheel?'공동브랜드 이야기':'도봉 지역 제조사'
   $('focus-count').textContent=two(current+1)+' / '+two(items.length)
   $('focus-meta').textContent=item.meta
@@ -123,7 +132,7 @@ export function inspector({canvas,cam,archive,makers:wall,gl,move,draw,returnTo}
   const scale=Math.min(box.width/item.width,box.height/item.height)
   const [x,y,z]=item.aim
   const focus=room.localToWorld(new T.Vector3(x,y,z))
-  const eye=room.localToWorld(new T.Vector3(x+(event?(current===2?.38:-.34):0),y+(event?.645:wheel?0:.096),z+(event?3.93:wheel?5.82:3.54)))
+  const eye=room.localToWorld(new T.Vector3(x+(event&&!item.rebrand?(current===2?.38:-.34):0),y+(item.rebrand ? .215 : event?.645:wheel?0:.096),z+(event?3.93:wheel?5.82:3.54)))
   const view=new T.Matrix4().lookAt(eye,focus,cam.up)
   const vertical=h*room.scale.x/scale
   const f=T.MathUtils.radToDeg(2*Math.atan(.5*vertical/eye.distanceTo(focus)))
@@ -195,10 +204,12 @@ export function inspector({canvas,cam,archive,makers:wall,gl,move,draw,returnTo}
  function close(){
   if(closing)return
   closing=true;dialog.classList.add('leaving')
+  archive.userData.windLabel?.(1)
   travel(origin,375,()=>dialog.close())
  }
  dialog.onclose=()=>{
   cancelAnimationFrame(raf)
+  updateCompare(null)
   dialog.classList.remove('leaving')
   source.prepend(canvas)
   closing=false
@@ -239,7 +250,7 @@ export function inspector({canvas,cam,archive,makers:wall,gl,move,draw,returnTo}
    button.type='button';button.className='to-model'
    button.setAttribute('aria-haspopup','dialog')
    button.setAttribute('aria-label',entries[index].short+' 3D 확대')
-   button.innerHTML=label+'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg>'
+   button.innerHTML=(entries[index].rebrand&&label?'두 로고 비교하기':label)+'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg>'
    button.onclick=()=>{
     if(dialog.open)return
     listEntry={at:time,button}

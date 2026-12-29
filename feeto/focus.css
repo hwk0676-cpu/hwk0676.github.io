@@ -116,3 +116,77 @@
  #regional li strong{font-size:1rem}
  #regional .to-model .icon{width:16px}
 }
+
+/* The same comparison is available on the guided tour, scroll and detail views. */
+.compare{display:flex;align-items:center;gap:12px;font-size:1rem;font-weight:660;white-space:nowrap;letter-spacing:-.02em;color:#243331}
+#viewport>.compare,.stage>.compare{
+ position:absolute;z-index:2;left:50%;translate:-50% -50%;top:68%;width:min(476px,92%);padding:4px 16px;
+ background:#fffbf1fa;border-radius:28px;box-shadow:0 4px 24px #22180842
+}
+.stage>.compare{top:auto;bottom:4%;translate:-50% 0}
+.compare button{min-height:42px;letter-spacing:inherit;font-weight:inherit}
+.compare button:last-child{padding-left:13px;position:relative}
+.compare button:last-child:before{content:'';position:absolute;top:26%;bottom:26%;width:1px;background:#4a3a2a44;left:0}
+.compare button:hover,.compare button[aria-pressed=true]{color:var(--rust)}
+.compare input{width:100%;min-width:40px;height:42px;margin:0;cursor:ew-resize;touch-action:pan-y;appearance:none;background:linear-gradient(to right,#112547 0%,#112547 46%,#f05635 54%,#f05635) center/100% 4px no-repeat}
+.compare input::-webkit-slider-thumb{appearance:none;box-sizing:border-box;width:23px;height:23px;border:3px solid #fffaf0;border-radius:50%;box-shadow:0 0 0 1px #40251259,0 2px 5px #35201855;background:radial-gradient(#fff2c7 18%,#b07e42 22%,#dbad66 85%)}
+.compare input::-moz-range-thumb{width:18px;height:18px;border:3px solid #fffaf0;border-radius:50%;background:#bf873e;box-shadow:0 0 0 1px #40251259}
+#note-body .compare{margin-top:18px;border-top:1px solid #51321622;padding-top:9px}
+#closeup.rebrand .shade{mask-image:radial-gradient(ellipse calc(var(--unit)*.985) calc(var(--unit)*.81) at var(--cx) var(--cy),transparent 53%,#000 94%)}
+@media(max-width:830px){
+ .compare{font-size:.91rem;gap:9px}
+ #viewport>.compare,.stage>.compare{padding:2px 14px}
+ #note-body .compare{margin-top:8px;padding-top:4px}
+ .compare button:last-child{padding-left:9px}
+}
+@media(max-aspect-ratio:1/1){
+ #viewport>.compare{top:min(59%,calc(37% + 51vw))}
+ #closeup.rebrand #note-body{margin:9px -3px}
+ #closeup.rebrand #focus-copy{font-size:1rem}
+}
+@media(max-width:370px){
+ #chapters{gap:2px}
+ #chapters button{font-size:.77rem}
+ .compare{font-size:.86rem;gap:7px}
+}
+@media(max-height:590px) and (orientation:landscape){
+ #viewport>.compare{left:auto;right:3%;translate:0 0;top:auto;bottom:19%;width:45vw}
+ .compare{font-size:.83rem;gap:7px}
+ .compare input,.compare button{min-height:36px;height:36px}
+}
+
+#viewport{--label-y:35.5%}
+#stage{--label-y:42.55%}
+#viewport.at-label:before,#stage.at-label:after{
+ content:"";pointer-events:none;position:absolute;inset:0;opacity:var(--loom-focus,0);
+ background:#0f1b19ad;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+ mask-image:radial-gradient(ellipse calc(var(--loom-unit,1px)*1.12) calc(var(--loom-unit,1px)*1.03) at 50% var(--label-y),transparent 61%,#000 92%)
+}
+#viewport:before{z-index:1}
+#viewport.at-label :is(#caption,#footbar){z-index:2}
+.reel-grip{
+ position:absolute;left:50%;top:var(--label-y);translate:-50% -56%;
+ width:calc(var(--loom-unit)*1.06);height:calc(var(--loom-unit)*.59);
+ z-index:2;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none
+}
+.reel-grip:active{cursor:grabbing}
+#lens .reel-grip{left:var(--cx);top:var(--cy);--loom-unit:var(--unit)}
+@media(max-aspect-ratio:1/1){#viewport{--label-y:36.7%}}
+
+/* Keep the fabric and the next chapter control in view on a landscape phone. */
+@media (orientation:landscape) and (max-height:520px) and (min-width:560px){
+ #tour{width:100vw;height:100dvh;border-radius:0}
+ .tour-shell{display:grid;grid-template-columns:1fr clamp(267px,40vw,364px);grid-template-rows:auto 1fr;min-height:0}
+ #stage{grid-column:1;grid-row:1/-1;min-width:0;min-height:0}
+ .tour-top,.tour-controls{grid-column:2}
+ .tour-top{padding:4px 13px;gap:6px;font-size:.97rem}
+ .tour-description{min-height:0;align-self:start}
+ .tour-description p{font-size:.89rem;line-height:1.49}
+ .tour-description h3{font-size:1.02rem}
+ .tour-controls{grid-template-columns:100%;grid-template-rows:1fr auto auto;gap:7px;padding:6px 13px 9px;min-height:0;overflow-y:auto}
+ .tour-actions{gap:5px;justify-content:space-between}
+ .tour-actions button{padding:6px 11px;font-size:.86rem;min-height:34px}
+ #chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+ #chapters button{font-size:.79rem;padding:3px 0;text-align:center;min-height:32px}
+ #stage>.compare{padding:1px 10px;bottom:3%}
+}

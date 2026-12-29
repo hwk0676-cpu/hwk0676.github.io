@@ -193,9 +193,9 @@ buttons.forEach(button=>button.onclick=()=>{
   $('design-copy').textContent=store?'도봉양말제조연합회가 운영하는 공동판매장입니다. 방학역 인근 희망플랫폼 2층에서 여러 공장이 만든 양말을 나란히 놓고 길이와 두께, 발목의 조임을 비교해 보세요.':brandStory
 })
 $('chronology').innerHTML=historyItems.map(([date,title,copy])=>
- '<li><time datetime="'+date.replace('.','-')+'">'+date+'</time><div><strong>'+title+'</strong><p>'+copy+'</p></div></li>').join('')
+ '<li><time'+(date==='지금'?'':' datetime="'+date.replace('.','-')+'"')+'>'+date+'</time><div><strong>'+title+'</strong><p>'+copy+'</p></div></li>').join('')
 $('timeline').innerHTML=historyItems.map(([date,title,copy],i)=>
- '<details name="history" '+(i===0?'open':'')+'><summary><time datetime="'+date.replace('.','-')+'">'+date+'</time>'+title+icon('plus')+'</summary><p>'+copy+'</p></details>').join('')
+ '<details name="history" '+(i===0?'open':'')+'><summary><time'+(date==='지금'?'':' datetime="'+date.replace('.','-')+'"')+'>'+date+'</time>'+title+icon('plus')+'</summary><p>'+copy+'</p></details>').join('')
 let resetCopy
 $('copy').onclick=async()=>{
   const node=$('address')

@@ -1,8 +1,10 @@
+import {compareControls,reelTime,reveal,isReel,stopText} from './comparison.js'
 const $=id=>document.getElementById(id)
 export const scenes=[
  ['입구','도봉구 양말상회','벽돌 건물 모서리, 분홍색과 연두색 양말이 그려진 창이 보이시나요? 도봉2동 희망플랫폼 2층에 동네 공장들이 함께 쓰는 매장이 있습니다.',0],
  ['매장','취향대로 고르는 한 켤레','운동화 안에 쏙 숨는 덧신부터 종아리를 감싸는 장목까지. 같은 길이라도 골지의 폭, 발목을 잡아 주는 시보리, 발끝의 배색에 따라 느낌이 달라집니다.',1],
  ['연혁','핏토가 걸어온 길','2022년, 양말 제조사 25곳이 제품을 함께 알리기 위해 연합회를 세웠습니다. 2024년 4월에 양말상회를 열고, 그해 8월 공동 브랜드 핏토를 선보였습니다.',2],
+ ['로고','한 올로 이어진 새 로고',stopText,2.5],
  ['브랜드','핏토라는 이름','핏토에는 발가락부터 뒤꿈치까지 발 전체를 감싼다는 뜻이 담겨 있습니다. 앞코의 이음선은 발가락을 따라 휘고, 뒤꿈치는 발의 곡선에 맞춰 둥글게 짜여 있습니다.',3],
  ['제조사','양말을 만드는 사람들','왼쪽 실타래 40개는 핏토에 참여하는 제조사 40곳을 뜻합니다. 오른쪽 선반에는 도봉 지역 업체 24곳의 상호와 편직, 자수, 논슬립 등 각 업체가 맡는 공정을 담았습니다.',4],
  ['도봉','양말의 도시, 도봉','1970년대부터 창동과 방학동 일대에 작은 양말 공장이 모이기 시작했습니다. 골목마다 이어져 온 제조 기술을 이제 양말상회에서 한 켤레씩 만나볼 수 있습니다.',5],
@@ -10,7 +12,7 @@ export const scenes=[
  ['확대','양말상회 가는 길','방학역 1번 출구에서 도봉로156길로 들어오세요. 17번지 희망플랫폼 2층에서 직접 원단을 만져 보고 길이와 색을 비교할 수 있습니다.',7]
 ]
 export function details(button,i){
- const entry=({2:['milestones','연혁 자세히'],3:['identity','브랜드 이야기'],4:['makers','상호·공정 보기']})[i]
+ const entry=({2:['milestones','연혁 자세히'],3:['milestones','연혁 자세히'],4:['identity','브랜드 이야기'],5:['makers','상호·공정 보기']})[i]
  button.hidden=!entry
  if(!entry){button.dataset.dialog="";return}
  button.dataset.dialog=entry[0]
@@ -23,6 +25,12 @@ canvas.addEventListener('inspect',()=>{pause();cancelAnimationFrame(raf)})
 
 $('read-tour').addEventListener('click',pause)
 let current=0,pos=0,raf=0,timer=0,playing=false,scene,loading
+const updateCompare=compareControls(stage,value=>{
+ pause()
+ cancelAnimationFrame(raf)
+ if(current!==3)label(3)
+ render(reelTime(value))
+})
 function pause(){
   clearTimeout(timer)
   playing=false
@@ -41,6 +49,7 @@ function label(i){
 function render(time){
   if(!scene||!tour.open)return
   pos=time
+  updateCompare(isReel(time)?reveal(time):null)
   stage.classList.toggle('inside',time>.65&&time<4.9)
   stage.classList.toggle('atlas',time>=5.57)
   scene.move(time)
@@ -63,7 +72,7 @@ function go(idx,automatic=false){
     autoplay()
     return
   }
-  const start=performance.now(),duration=automatic?2400:1260
+  const start=performance.now(),duration=(idx===3||isReel(origin))?(automatic?3050:1760):(automatic?2400:1260)
   function animate(now){
     if(!tour.open)return
     const t=Math.max(0,Math.min(1,(now-start)/duration))
@@ -110,7 +119,7 @@ stage.addEventListener('wheel',e=>{
  if(Math.abs(wheelSum)<50)return
  const dest=current+Math.sign(wheelSum)
  if(dest>=0&&dest<scenes.length)go(dest)
- wheelLock=now+1320
+ wheelLock=now+(dest===3||current===3?1800:1320)
  wheelSum=0
 },{passive:false})
 stage.addEventListener('pointerdown',e=>{swipe=[e.clientX,e.clientY]})
